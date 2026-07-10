@@ -1,0 +1,16 @@
+<script>
+    var a='02594687768'
+    var str=a.split("")
+    var x=''
+    for( i=0;i<str.length;i++)
+{
+        if(str[i]%2==0 &&str[i-1]%2==0)
+        {
+                x+="-"+str[i]
+        }
+        else{
+            x+=str[i]
+        }
+}
+    console.log(x)
+</script>

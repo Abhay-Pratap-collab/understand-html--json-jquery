@@ -1,0 +1,54 @@
+<script>
+    var i=1;
+
+   
+    var x=-200
+    // for first image 
+    var c=1500
+    // for second image
+    var t,t2
+    function play()
+    { pic.width=200
+       pic.src=`manwalk${i}.png`
+       pic.style.top=100
+       pic.style.left=x
+       x+=30
+       // for man walk left to right 
+        
+       
+        if(i==10)
+        {
+            i=1 // last image play again 
+        }
+       i++
+        if(x>=1450) // let 1450 is a screen end from letf to right first man walk and they reached 1450 direction after that second man return walk 
+        {   pic.src=0     
+            rpic.width=200
+             rpic.src=`returnmanwalk${i}.png`
+        rpic.style.left=c
+        c-=20// for decrease in image second image 
+
+
+        }     
+        }
+  
+    function start()
+    {
+       t=setInterval(play,200)
+    }
+    function stop()
+    {
+        clearInterval(t)
+        
+    }
+
+</script>
+<html>
+    
+    <body>
+        <input type="button"  id="txt1" value="start" onclick="start()">
+        <input type="button"  id="txt2" value="stop" onclick="stop()">
+        <img id="pic" style="position: absolute;">
+        <img id="rpic" style="position: absolute;">
+    </body>
+</html>

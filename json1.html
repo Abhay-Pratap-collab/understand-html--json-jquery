@@ -1,0 +1,115 @@
+<!-- <script>
+    function call()
+    {
+        
+    }
+    var student={'100':['Ravi',250,36,27,233],"101": ["Amit", 300, 42, 29, 271],
+  "102": ["Suman", 280, 39, 31, 256]}
+//   console.log(student)
+// console.log(student['100'])
+// student['400']=['Mohan',11,15,20,85,98] for add new data 
+// student['100']=['Mohan',11,15,20,85,98] if data is already then they update amd show new data 
+student['100'].push('Male')
+console.log(student)
+
+// console.log(student)
+</script>
+<html>
+<input type="button"value="click here" onclick="call()">
+<h3 id="result"></h3>
+</html> -->
+<script>
+  var student = { 
+    'CS100': { name: 'Ravi', physic: 90, chemistry: 89, math: 87, english: 99, picture: 'S5.jpg' },
+'CS101': { name: 'Ajay', physic: 78, chemistry: 85, math: 92, english: 88, picture: 'S1.jpg' },
+'CS102': { name: 'Neha', physic: 95, chemistry: 91, math: 89, english: 93, picture: 'S2.jpg' },
+'CS103': { name: 'Arjun', physic: 67, chemistry: 72, math: 70, english: 80, picture: 'S3.jpg' },
+'CS104': { name: 'Pooja', physic: 82, chemistry: 79, math: 88, english: 85, picture: 'S4.jpg' },
+'CS105': { name: 'Rahul', physic: 91, chemistry: 95, math: 96, english: 90, picture: 'S6.jpg' },
+'CS106': { name: 'Simran', physic: 74, chemistry: 81, math: 77, english: 83, picture: 'S7.jpg' },
+'CS107': { name: 'Karan', physic: 88, chemistry: 84, math: 79, english: 86, picture: 'S8.jpg' },
+'CS108': { name: 'Anita', physic: 92, chemistry: 89, math: 94, english: 97, picture: 'S9.jpg' },
+'CS109': { name: 'Vikas', physic: 69, chemistry: 75, math: 73, english: 78, picture: 'S10.jpg' },
+
+   }
+  function inData()
+  {
+    var k = Object.keys(student)
+
+    k.forEach(element=>{
+      student[element]['rollno']=element  // add roll number in var student using coding 
+    })
+
+    showData (student)
+    // console.log("Final:",s\tudent)
+  }
+  function search()
+  {
+        var x = Object.values(student)
+
+    var data=x.filter((item)=>{
+      return item.name.toLowerCase().startsWith(txt.value.toLowerCase())
+
+    })
+    showData(data)
+  }
+  function showData(data) {
+
+    // console.log(student['CS100'])
+    // console.log(student['CS100']['chemistry'])
+    // console.log(student.CS100)
+    // console.log(student.CS100.chemistry) // read specific value
+    // student['CS300']={name:'Abhay',pyysic:80,chemistry:79,math:67,english:69}  // add new keys
+    // student['CS200']['hin/di']=55  
+    // console.log(student['100'])
+    // student['400']=['Mohan',11,15,20,85,98] for add new data 
+    // student['100']=['Mohan',11,15,20,85,98] if data is already then they update amd show new data 
+    // student['100'].push('Male')
+    // result.innerHTML=student['CS100']
+    // delete student['cs200'['hindi']] // delete 
+
+    var k = Object.keys(data)
+    var x = Object.values(data)
+    // console.log(x)
+    // console.log(k)
+    var htm = `<table border='1' cellspacing='0' width=50%>`
+    htm += `<caption><H3> List of Students</h3></caption>`
+    htm += `<tr><th><b>SN</b></th><th><b>Roll Number</b></th><th><b>Name</b></th><th><b>Chemistry</b></th><th><b>Physic</b></th><th><b>English</b></th><th><b>Math</b></th><th><b>Total</b></th><th><b>Percenatge</b></th><th>Picture</th></tr>`
+
+    x.map(function (item, i) {
+      var total = item.chemistry + item.english + item.math + item.physic
+      var per = total / 4
+      var grade = ''
+      if (per >= 80 && per <= 100) {
+        { grade= 'A' }
+      }
+      else if (per > 59 && per <= 79) {
+        { grade = 'B' }
+      }
+      else if (per > 39 && per <= 58) {
+        { grade = 'C' }
+      }
+      else if (per > 0 && per <= 38) {
+        { grade = 'Fail' }
+      }
+      htm += `<tr><td>${i + 1}</td><td>${item.rollno}</td><td>${item.name}</td><td>${item.chemistry}</td><td>${item.physic}</td><td>${item.english}</td><td>${item.math}</td><td>${total} </td> <td>${per.toFixed(2)}</td><td> <img src='${item.picture}' width='60%' height='20%'/></td</tr>`
+
+
+    })
+    htm += `</table>`
+
+    result.innerHTML = htm
+
+  }
+</script>
+<html>
+
+<body onload="inData()">
+
+<center>
+  <input type="text"id='txt'placeholder='search record......'  onkeyup="search()">
+  <h3 id="result"></h3>
+  </center>
+</body>
+
+</html>

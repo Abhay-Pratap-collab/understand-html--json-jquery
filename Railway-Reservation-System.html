@@ -1,0 +1,192 @@
+<script>
+  function call()
+  {
+    rail.innerHTML=`${from.value} To ${to.value}`
+    if(from.value.selectedIndex==1 && to.value.selectedIndex==2)
+  {
+    fare.innerHTML=`&#8377;369/-`
+  }
+    tr.innerHTML=`${train.value}`
+    // passenger 1
+    fn1.innerHTML=p1.value.toUpperCase()
+    a1.innerHTML=age1.value
+    s1.innerHTML=sex1.value
+    b1.innerHTML=birth1.value
+    // passenger 2
+     fn2.innerHTML=p2.value.toUpperCase()
+    a2.innerHTML=age2.value
+    s2.innerHTML=sex2.value
+    b2.innerHTML=birth2.value
+     // passenger 3
+     fn3.innerHTML=p3.value.toUpperCase()
+    a3.innerHTML=age3.value
+    s3.innerHTML=sex3.value
+    b3.innerHTML=birth3.value
+      var aa = new Date()
+      const months= ['January','February','March','April','May','June','July','August','Septenber','October','Novermber','December']
+    const days= ['Sunday','Monday','Tuesday','Wednesday','Thrusday','Friday','Saturday']
+    var d=days[aa.getDay()]
+      tmt.innerHTML=`${d}  ${aa.getDate()} ${months[aa.getMonth()]} ${aa.getFullYear()} ${aa.getHours()}:${aa.getMinutes()}:${aa.getSeconds()}`
+
+  }
+</script>
+<html>
+<center>
+  <h1>
+    <hr width="30%" color="orange" size="5%">
+    Railway Reservation System
+    <hr width="30%" color="orange" size="5%">
+  </h1>
+  
+  <b>City From : </b>
+  <select id="from" required>
+    <option>--select station--</option>
+    <option>Morena</option>
+    <option>Bhopal</option>
+    <option>Gwalior</option>
+    <option>Jabalpur</option>
+  </select><br><br>
+
+  <b>City To : </b>
+  <select id="to" required>
+    <option>--select station--</option>
+    <option>Morena</option>
+    <option>Bhopal</option>
+    <option>Gwalior</option>
+    <option>Jabalpur</option>
+  </select><br><br>
+
+  <b>Train Name : </b>
+  <select id="train" required>
+    <option>--select train--</option>
+    <option>Taj Express</option>
+    <option>Punjab Mail</option>
+    <option>Agra Passenger</option>
+    <option>Rana Superfast</option>
+  </select><br><br>
+
+  Passenger Information:
+  <table border="1" cellspacing="0">
+    <tr align="center">
+      <td><b>S.no</b></td>
+      <td><b>Name</b></td>
+      <td><b>Age</b></td>
+      <td><b>Sex</b></td>
+      <td><b>Berth Type</b></td>
+    </tr>
+    <tr>
+      <td>1.</td>
+      <td><input type="text" id="p1"></td>
+      <td><input type="text" id="age1"></td>
+      <td>
+        <select id="sex1">
+          <option>--select--</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </td>
+      <td>
+        <select id="birth1">
+          <option>--select--</option>
+          <option>Upper</option>
+          <option>Middle</option>
+          <option>Lower</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>2.</td>
+      <td><input type="text" id="p2"></td>
+      <td><input type="text" id="age2"></td>
+      <td>
+        <select id="sex2">
+          <option>--select--</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </td>
+      <td>
+        <select id="birth2">
+          <option>--select--</option>
+          <option>Upper</option>
+          <option>Middle</option>
+          <option>Lower</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>3.</td>
+      <td><input type="text" id="p3"></td>
+      <td><input type="text" id="age3"></td>
+      <td>
+        <select id="sex3">
+          <option>--select--</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </td>
+      <td>
+        <select id="birth3">
+          <option>--select--</option>
+          <option>Upper</option>
+          <option>Middle</option>
+          <option>Lower</option>
+        </select>
+      </td>
+    </tr>
+  </table>
+  <br>
+
+  <input type="button" value="Submit" onclick="call()"><br><br>
+
+  <table border="1" width="50%">
+    <tr align="center">
+      <td><img src="railway logo.png" width="20%" ></td>
+      
+    </tr>
+    <tr>
+      <td><h4 id="tmt"></h4></td>
+    </tr>
+  </table>
+
+  <table border="1" width="50%" cellspacing="0">
+    <tr>
+      <td id="rail"></td>
+      <td align="center"><b>Train:</b></td>
+    </tr>
+    <tr>
+      <td>Passenger Details:</td>
+      <td  id="tr" "></td>
+    </tr>
+  </table>
+
+  <table border="1" width="50%" cellspacing="0">
+    <tr align="center">
+      <td><b>Name</b></td>
+      <td><b>Age</b></td>
+      <td><b>Sex</b></td>
+      <td><b>Berth</b></td>
+    </tr>
+    <tr>
+      <td id="fn1"></td>
+      <td id="a1"></td>
+      <td id="s1"></td>
+      <td id="b1"></td>
+    </tr>
+    <tr>
+      <td id="fn2"></td>
+      <td id="a2"></td>
+      <td id="s2"></td>
+      <td id="b2"></td>
+    </tr>
+    <tr>
+      <td id="fn3"></td>
+      <td id="a3"></td>
+      <td id="s3"></td>
+      <td id="b3"></td>
+      <td id="fare"></td>
+    </tr>
+  </table>
+</center>
+
+</html>

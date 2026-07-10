@@ -1,0 +1,56 @@
+<script>
+    var i = 300
+
+
+    function call() {
+      // modi pic 
+        mpic.style.top = 200
+        mpic.style.left = 250
+        // donal pic
+        dpic.style.left = 900
+        dpic.style.top = 200
+        // vote image 
+        vpic.style.top = 530
+        vpic.style.left = 270
+        dvpic.style.top = 530
+        dvpic.style.left = 900
+        // name of narendra modi
+        name1.style.top=550
+        name1.style.left=250
+      // nam of donal trump 
+         name2.style.top=550
+        name2.style.left=900
+
+
+
+
+        dvpic.addEventListener("mouseover", function (event) 
+          {
+var x=parseInt(Math.random()*1000)
+var y=parseInt(Math.random()*100)
+dvpic.style.left=x
+dvpic.style.top=y
+
+          }
+        )
+    }
+</script>
+<html>
+
+<body onload="call()">
+<center>   <h1><b><i>India</i></b></h1>
+            <h2><b>Vote:  American foreign policy </b></h2>
+    </center>
+    <hr>
+
+    <img  src="narendramodi.jpg" width="300" height="300" id="mpic" style="position: absolute;">
+    <h1 style="position: absolute;" id="name1"> Narendra Modi<h1>
+    <img  src="donal.jpg" width="300" height="305" id="dpic" style="position: absolute;">
+    <h1 style="position: absolute;" id="name2">Donal Tarrif</h1>
+    <img src="vote.png" width="190" height="30" id="vpic" style="position: absolute;">
+    <!-- usage onclick event for  -->
+    <img   src="vote.png" width="190" height="30" id="dvpic" style="position: absolute;">
+
+</body>
+
+</html>

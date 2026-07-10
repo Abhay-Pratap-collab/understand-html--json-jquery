@@ -1,0 +1,24 @@
+<script>
+    function calc(ch)
+    {
+        var c
+        if(ch==1)
+    {
+        c=parseInt(txt1.value)+parseInt(txt2.value)
+    }
+    else if(ch==2)
+    {
+        c=parseInt(txt1.value)*parseInt(txt2.value)
+
+    }
+    result.innerHTML=c
+    }
+</script>
+<html>
+  <input type="text" id="txt1"  placeholder="first number"><br>
+    <input type="text" id="txt2"  placeholder="second  number"><br>  
+<input type="button" id="btn" value="add" onclick="calc(1)">
+<input type="button" id="btn" value="mul" onclick="calc(2)">
+<br>
+<div id="result"></div>
+</html>

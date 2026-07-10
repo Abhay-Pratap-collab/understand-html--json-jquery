@@ -1,0 +1,65 @@
+<script>
+    function report()
+    {
+        var a=parseFloat(physic.value)
+
+        var b=parseFloat(chemistry.value)
+        var c=parseFloat(math.value)
+        var d=parseFloat(english.value)
+        var e=parseFloat(hindi.value)
+        var x=a+b+c+d+e
+        var p=x/500*100
+        result.innerHTML=` :${x}`
+        per.innerHTML=` :${p}%`
+        if(p>=60)
+    {
+        gr.innerHTML='A'
+    }
+
+    else
+    {
+        gr.innerHTML='fail'
+    }
+       
+    }
+</script>
+<html>
+    <head>
+    <title>search</title>
+    <body>
+        
+    
+    <center>
+            <h1><font color="green">PS Soft Tech</font></h1>
+            <h2>Institute</h2>
+            <h3>Gwalior</h3
+                
+            </center>
+            <hr color="red">
+            <center>
+                <h1><b><i><u>REPORT CARD</u></i></b></h1>
+            </center>
+
+            
+
+    <b><i>Physic &nbsp; </i></b>
+    <input type="text" id="physic" placeholder="physic"><br><br>
+    <b><i>Chemistry &nbsp; </i></b>
+    <input type="text" id="chemistry" placeholder="chemsitry"><br><br>
+    <b><i>Math &nbsp; </i></b>
+    <input type="text" id="math" placeholder="math"><br><br>
+    <b><i>English &nbsp; </i></b>
+    <input type="text" id="english" placeholder="english"><br><br>
+    <b><i>Hindi &nbsp; </i></b>
+    <input type="text" id="hindi" placeholder="hindi"><br><br>
+    
+    <input type="button" value="click here" onclick="report()"><br>
+    <b><i>Total</i></b>
+        <span id="result"></span><br>
+     <b><i>Percentage</i></b>
+    &nbsp;<span id="per"></span><br>
+    <b><i>Grade</i></b>
+    &nbsp;<span id="gr"></span>
+    </body>
+    </head>
+</html>

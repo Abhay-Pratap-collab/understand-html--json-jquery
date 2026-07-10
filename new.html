@@ -1,0 +1,127 @@
+<!-- <script>
+  var i=0
+  var x=900
+  var h=600
+   var arr=['Mahindra Thar.png','creta.png','nexon.png','punch.png','S11.png']
+   var arr1=['Mahindra Thar specs & deatures <br> Engine &nbsp; &nbsp;&nbsp; 1497cc-2184 cc <br> Price &nbsp;&nbsp;&#8377; 14 Lakh ',
+    'Hyundai Creata <br> Engine &nbsp;&nbsp; 1482 cc-1497 cc<br> Pirce &#8377; 11.11-20.92 Lakh',
+    'Tata Nexon<br>Engine &nbsp;&nbsp; 1199 cc-1497 cc<br> Pirce &#8377; 8-20.92 Lakh',
+    'Tata Nexon<br>Engine &nbsp;&nbsp; 1199 cc-1497 cc<br> Pirce &#8377; 10-19.92 Lakh',
+    'Tata Punch <br>Engine &nbsp;&nbsp; 1299 cc-1497 cc<br> Pirce &#8377; 12-18.92 Lakh',
+    
+   ]
+
+
+  // var t
+  function play()
+  {
+  //  pic.width=200
+   pic.style.top=200
+   pic.style.left=300
+    
+
+  //  pic.src=`manwalk${i}.png`
+    pic.src=arr[i]
+    result.innerHTML=arr1[i]
+   
+if(i<=arr.length)
+{
+
+}
+i++
+      t=setTimeout(play,3000)
+      pic.addEventListener("wheel",function(event)
+    {
+      if(event.deltaY==100)
+    {
+      pic.width=x
+      pic.height=h
+      h+=5
+      x+=5
+    }
+    else if(event.deltaY==-100)
+    {
+      pic.width=x
+      x-=5
+       pic.height=h
+      h-=5
+    }
+    })
+
+      
+
+  }
+
+  // function start()
+  // {
+  //   setTimeout(play,1000)
+  // }
+
+  function stop()
+  { 
+clearTimeout(t)
+  }
+  
+
+
+</script>
+<html>
+  <body bgcolor=" b1a7a6" onload="play()" >
+    <center>
+          <h1><b><u>Abhay Motors </u></b></h1>
+          <h2>Gwalior</h2>
+          </center><hr>
+
+    <input type="button" value="start" id="txt" onclick="play()">
+    <input type="button" value="stop" id="txt2" onclick="stop()">
+  
+  <img  id="pic"  style="position: absolute;" width="900" height="600">
+  <font color="283618"><h1 id="result"></h1></font>
+
+ </body> </html>
+  -->
+ 
+ <!-- <script>
+  var i=10
+  var t
+  function call()
+  {
+    if(i>0)
+  {
+    clearTimeout(i)
+    t=setTimeout(call,1000)
+  }
+
+  result.innerHTML=i--
+  }
+ </script>
+ <html>
+  <input type="button" value="start" onclick="call()">
+  <h1 id="result"></h1>
+ </html>  -->
+ <!-- <script>
+  function call()
+  {
+    var i=1
+    document.addEventListener("wheel",function(event)
+  {
+    if(event.deltaY==100)
+
+  {
+i+=1
+  }
+  else if(event.deltaY==-100)
+  {
+    i--
+  }
+  result.innerHTML=i
+  })
+  
+  }
+ </script>
+ <html>
+  <body onload="call()">
+    <h1 id="result"></h1>
+    
+  </body>
+ </html> -->

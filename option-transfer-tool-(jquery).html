@@ -1,0 +1,46 @@
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
+
+<script>
+    $(document).ready(function()
+{   
+    // selcetd the option transfer from box1 to box2
+    $('#nst').click(function()
+{
+  $('#box2').append($('#box1 :selected'))
+})
+   
+// all option transfer from box1 to box2
+$('#alnst').click(function () {
+    $('#box2').append($('#box1 option'));
+});
+
+ // selected the option transfer from box2 to box1
+$('#pre').click(function()
+{
+    $('#box1').append($('#box2 :selected'))
+})
+
+// all option transfer from box2 to box1
+$('#alpre').click(function () {
+    $('#box1').append($('#box2 option'));
+});
+
+})
+
+ </script>
+ <html>
+   <select  id="box1" size="5">
+     <option>Pepsi</option>
+        <option>Sprite</option>
+   </select>
+   <select  id="box2" size="5">
+      
+    </select><br>
+    
+    <input type="button" value=">" id="nst" >
+     <input type="button" value=">>" id="alnst">
+    <input type="button" value="<"  id="pre">
+    <input type="button" value="<<"  id="alpre">
+
+ </html>
+

@@ -1,0 +1,170 @@
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
+
+<!-- add two number  -->
+
+
+<!-- <script>
+  $(document).ready(function()
+{
+  $('#btn').click(function()
+{
+  var a=parseInt($('#one').val())
+  var b=parseInt($('#two').val())
+  var c=a+b
+  $('#result').html(c)
+})
+})
+
+</script>
+<html><br><br>
+  <input type="text"  id="one"  placeholder="first number "><br><br><br>
+  <input type="text"  id="two"  placeholder="second number "><br><br><br>
+    <input type="button"  id="btn" value="click here" ><br>
+
+  <div id="result"></div>
+</html> -->
+
+<!-- 
+ <script>
+
+    $(document).ready(function()
+{
+    $('#item').change(function()
+{
+
+    var price=$('#item').val()
+    var name=$('#item :selected').text()
+    var i=$('#item :selected').index()
+    var msg=`<b>Product Name: </b>${name}<br><b>Price</b>:${price}`
+    
+    $('#result').html(msg)
+}
+        )
+}       )
+</script>
+
+<html>
+
+    <select id="item">
+        <option>--select itmes--</option>
+        <option value="99">Pepsi</option>
+        <option value="89">Mazza</option>
+        <option value="99">Frooti</option>
+    </select>
+
+    <h1 id="result"></h1>
+    
+</html>  -->
+
+
+<!-- <script>
+    $(document).ready(function()
+{
+    $('#cat').change(function()
+{
+    var i=$('#cat :selected').index()
+    switch(i)
+    {
+        case 1:
+            var p=[['Corn Pizza ',299],['Paneer Pizza',399],['Chole Pizza',199]]
+            fillDD(p)
+            break;
+             case 2:
+            var h=[['841265 ',299],['Paneer Pizza',399],['Chole Pizza',199]]
+            fillDD(h)
+            break;
+    }
+   
+})
+function fillDD(fooditem)
+{
+    //   Clear previous options in the dropdown with id="item"
+    $('#item').empty()
+     // 2. Add a default option called "item"
+        $('#item').append($('<option>').text('item'))
+
+fooditem.forEach(item=> {
+    
+
+    $('#item').append($('<option>').text(item[0]).val(item[1]))
+    
+});
+}
+})
+
+</script>
+<html>
+    <select id="cat">
+        <option>--select catagery-</option>
+        <option>Pizza</option>
+        <option>South Indian</option>
+        <option>North Indian</option>
+</select><br><br>
+
+<select id="item">
+        <option>--items--</option>
+        
+        
+</select>
+<h1 id="result"></h1>
+</html>
+ -->
+
+
+
+<!--  
+<script>
+    $(document).ready(function()
+{
+    $('#car').change(function()
+{
+    var i=$('#car :selected').index()
+    switch(i)
+    {
+        case 1:
+            var m=[['XUV700',1500000],['balero',1800000]]
+            fillDD(m)
+            break;
+    }
+})
+function fillDD(car_models)
+
+{
+    $('#model').empty()
+     $('#model').append($('<option>').text('model'))
+    car_models.forEach(model => 
+    { 
+        $('#model').append($('<option>').text(model[0]))
+        
+    });
+}
+    
+})
+</script>
+ <html>
+     <center>
+    <b>CARS:</b><br><br>
+    <select id="car">
+        <option>-select carcompany name-</option>
+        <option>Mahindra</option>
+        <option>Hyundai</option>
+        <option>Tata motors</option>
+    </select><br><br>
+    <b>MODELS:</b><br><br>
+<select id="model" >
+    <option>-select models-</option>
+</select><br><br>
+
+<div id="result">
+
+</div>
+    </center>
+ </html> -->
+ 
+
+
+
+
+
+
+ 

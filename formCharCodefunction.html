@@ -1,0 +1,22 @@
+<script>
+    function call()
+    {
+        var x='BCIBZ'
+          var t=''
+        //   to store all new string  
+        for(i=0;i<x.length;i++)
+    {
+        var j=x.charCodeAt(i)//ASCII  value 
+        j=j-1
+        t+=String.fromCharCode(j)// convert ASCII value to charracter
+   
+       
+    }
+     result.innerHTML=t   
+   
+    }
+</script>
+<html>
+    <input type="button" value="clck here" onclick="call()">
+    <div id="result"></div>
+</html>

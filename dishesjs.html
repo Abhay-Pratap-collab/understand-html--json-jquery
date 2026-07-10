@@ -1,0 +1,102 @@
+<script>
+function fillfood()
+{
+    var i=food.selectedIndex
+    switch(i)
+    {
+        case 1:
+            var dishes=[['pizza',300],['pasta',300]]
+         fillDD(dishes)
+         break;
+
+         case 2:
+            var dishes=[['haka noodles',200],['Fried rice',180]]
+         fillDD(dishes)
+         break;
+
+         case 3:
+            var dishes=[['idli',250],['dosa',130]]
+         fillDD(dishes)
+         break;
+
+         case 4:
+            var dishes=[['tacos',400],['Burritos',500]]
+         fillDD(dishes)
+         break;
+
+    }
+}
+
+
+function fillDD(dishes_array)
+{
+    removeItems()
+for(i=0;i<dishes_array.length;i++)
+         {
+            var opt=document.createElement('option')
+            opt.text=dishes_array[i][0]
+            opt.value=dishes_array[i][1]
+             dishes.add(opt)
+         }
+}
+
+
+function removeItems()
+{
+    for(i=dishes.options.length;i>=1;i--)
+{
+    dishes.remove(i)
+}
+
+}
+
+function show()
+{
+   var i=food.selectedIndex
+   var j=dishes.selectedIndex
+   var fn=food.options[i].text
+   var fm=dishes.options[j].text
+   var price=parseInt(dishes.options[j].value)
+   var tax=price*10/100
+
+   var tp=parseInt(price)+parseInt(tax)
+   var htm=`<table border='1' cellspacing='0'  width='40%' bgcolour='grey'>`
+    htm+=`<tr><th><img src='${fm}.png' width='100' height='200'></th></tr>`
+     htm+=`</table>`
+
+    htm+=`<table border='1' cellspacing='0' width='40%'`
+    htm+=`<tr><td><b>base price:</b></td><td align='right'>&#8377;${price.toFixed(2)}</td></tr>`
+    htm+=`<tr><td><b>GST[10%]:</b></td><td align='right'> &#8377;${tax.toFixed(2)}</td></tr>`
+    htm+=`<tr><td><b>Net Amount:</b></td><td align='right'>&#8377;${tp.toFixed(2)}</td></tr>`
+
+    
+
+result.innerHTML=htm
+
+
+}
+
+
+</script>
+<html>
+    <center>
+        <b>INDIAN DISHES </b><br><br>
+        <select id="food" onchange="fillfood()">
+            <option>-select foodname-</option>
+        <option>italian food</option>
+        <option>chinese food</option>
+        <option>southindian food</option>
+        <option>mexican food</option>
+    </select><br><br>
+        </select>
+<b>DISH:</b><br><br>
+<select id="dishes" onchange="show()">
+    <option>-select dish-</option>
+</select><br><br>
+
+<div id="result">
+
+</div>
+
+    </center>
+</html>

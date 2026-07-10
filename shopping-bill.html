@@ -1,0 +1,90 @@
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        
+        var total = 0
+        $('#tv').change(function () {
+            var p = parseFloat(53000)
+            var gst = parseFloat(p * 5 / 100)
+            var na = p + gst
+
+
+
+            if ($('#tv').prop('checked')) {
+                $('#pic').attr('src', 'laptop.png');
+                $('#result').html(`<b>Price: </b> ${p}/-<br><b>Gst</b> : ${gst}/- <br> <b>Net Amount </b>/- ${na}`)
+                total += na;
+                $('#bill').html(`<b>Total Bill :</b> ${total}`)
+
+
+            }
+            else {
+                $('#pic').attr('src', 'laptop.png');  // show default image
+                $('#result').html(`<b>No item selected</b>`);
+                total -= na;
+                $('#bill').html(`<b>Total Bill :</b> ${total}`)
+
+
+            }
+
+        })
+        $('#wm').change(function () {
+            var p = parseFloat(30000)
+            var gst = parseFloat(p * 5 / 100)
+            var na = p + gst
+            // total+=na;
+            if ($('#wm').prop('checked')) {
+                $('#pic').attr('src', 'washing.png');
+                $('#result').html(`<b>Price: </b> ${p}/-<br><b>Gst</b> : ${gst}/- <br> <b>Net Amount </b>/- ${na}`)
+                total += na;
+                $('#bill').html(`<b>Total Bill :</b> ${total}`)
+
+            }
+            else {
+                $('#pic').attr('src', 'washing.png');  // show default image
+                $('#result').html(`<b>No item selected</b>`);
+                total -= na;
+                $('#bill').html(`<b>Total Bill :</b> ${total}`)
+
+
+
+            }
+
+        })
+        $('#car').change(function () {
+            var p = parseFloat(200000)
+            var gst = parseFloat(p * 5 / 100)
+            var na = p + gst
+            // total+=na;
+            if ($('#car').prop('checked')) {
+                $('#pic').attr('src', 'balero.png');
+
+                $('#result').html(`<b>Price: </b> ${p}/-<br><b>Gst</b> : ${gst}/- <br> <b>Net Amount </b>/- ${na}`)
+                total += na;
+                $('#bill').html(`<b>Total Bill :</b> ${total}`)
+
+
+            }
+            else {
+                $('#pic').attr('src', '');  // show default image
+                $('#result').html(`<b>No item selected</b>`);
+                total -= na;
+                $('#bill').html(`<b>Total Bill :</b> ${total}`)
+
+
+
+            }
+
+        })
+    })
+</script>
+<html>
+<input type="checkbox" id="tv"><b>Laptop</b><br>
+<input type="checkbox" id="wm"><b>Washing Machine </b><br>
+<input type="checkbox" id="car"><b>Cars </b><br>
+<img id="pic" width="60%">
+<h3 id="result"></h3>
+<h2 id="bill">Bill : </h2>
+
+</html>

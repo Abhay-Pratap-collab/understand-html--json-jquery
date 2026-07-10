@@ -1,0 +1,52 @@
+<script>
+    function show()
+    {
+        var p=pizza.selectedIndex
+        var pn=pizza.options[p].text
+        var pp=pizza.options[p].value
+        pizzaname.innerHTML=pn
+        pizzaprice.innerHTML=`&#8377; ${pp} /-only`
+        var tax=pp*5/100
+        pizzatax.innerHTML=`&#8377; ${tax}`
+        var amt=parseInt(tax)+parseInt(pp)
+        pizzabill.innerHTML=`&#8377; ${amt} /-only`
+        pizzapic.src=`${pn}.png`
+        pizzapic.width=500
+        
+        
+    }
+</script>
+
+<html>
+<head>
+    <body>
+        
+   <img src="dominospizza.png">
+        <center>
+        <h1><font color="#E31837" size="18">Domino’s Pizza Hotel – Central City</font></h1>
+        <h2>Address: 123 Pepperoni Plaza <br>
+Central City, Metro District 560001</h2>
+<h3>Phone: +91‑755‑4000123</h3>
+<h4>Email: stay@dominospizza‑central.com</h4>
+    </center>
+    <hr color="red">
+    <select id="pizza" onchange="show()">
+        <option>select pizza's</option>
+         <option value="300">margretta pizza</option>
+        <option value="350">capsicum pizza</option>
+        <option value="500">periperi pizza</option>
+        <option value="700">onion pizza</option>
+    
+    </select>
+    <br><br><br>
+    <b>Selected Pizza </b><span id="pizzaname"></span><br><br>
+    <b>Pizza Price </b><span id="pizzaprice"></span><br><br>
+    <b>GST </b> <span id="pizzatax"></span><br><br>
+    <b>Total Bill</b> <span id="pizzabill"></span><br><br>
+    <center>
+   <img id="pizzapic">
+        </center>
+         </body>
+        </head>
+
+</html>

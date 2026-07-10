@@ -1,0 +1,110 @@
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
+
+<script>
+    // var sr=txt.value()
+      var product = {
+            'CS1': { name: 'Frooti', dprice: 60, rate: 90, offer: 12, weight: '2.5L', stock: '10', picture: '' },
+            'CS2': { name: 'Mazza', dprice: 60, rate: 89, offer: 15, weight: '1  L', stock: '11', picture: '' },
+            'CS3': { name: 'Pepsi', dprice: 70, rate: 79, offer: 13, weight: '2.5L', stock: '12', picture: 'pepsi.jpg' },
+            'CS4': { name: 'Sprite', dprice: 40, rate: 100, offer: 20, weight: '2.5L', stock: '8', picture: 'sprite.webp' },
+            'CS5': { name: 'Limca', dprice: 89, rate: 99, offer: 18, weight: '750 ml', stock: '9', picture: '' },
+
+
+
+
+        }
+        
+    function call() {
+      
+        var A = Object.keys(product)
+
+        var B = Object.values(product)
+        var htm = `<table border='1' cellspacing='0' width=70% bgcolor='FEF3E2'>`
+        htm += `<caption><h3><b><i>Products Details </i></b></h3></caption>`
+        htm += `<tr br><th><b>SN</b></th><th><b>Product Code</b></th><th><b>Dealer Price</b></th><th><b>Rate</b></th><th><b>Offer</b></th><th><b>Weight</b></th><th><b>Stoks</b></th><th><b>Profit/Loss</b></th><th><b>Image</b></th><th><b>Delete</b></th</tr>`
+        B.map(function (item, i) {
+            var profit = item.rate - item.dprice - item.offer
+
+            if (profit < 0) {
+
+                var loss = `<font color='red'>${profit}</font>`
+            }
+            else {
+                var loss = `<font color='green'>${profit}</font>`
+            }
+
+            htm += `<tr><td>${i + 1}</td>
+                <td>${A[i]}</td>
+                <td align='center'>&#8377;${item.dprice}</td>
+                <td align='center' width='50'>&#8377;${item.rate}</td>
+                <td align='center' width='50'>&#8377;${item.offer}</td>
+                <td align='left' width='70'>${item.weight}</td>
+                <td align='center'width='50'>${item.stock}</td>
+                <td align='center'>&#8377;${loss}</td>
+                <td><img src='${item.picture}' width='60%' height='20%'/></td>
+                <td><input type="checkbox" class='btn' value='${A[i]}'/></td> </tr>`
+        })
+        htm += `</table>`
+        result.innerHTML = htm
+    }
+
+    $(document).ready(function () {
+        call()
+        // $('#dlt').prop('disabled',true)
+        // $('dlt').prop('disabled',true)
+
+        // Correct jQuery
+$('.btn').click(function() {
+    var code = $(this).val();           // get value of checkbox
+    delete product[code];               // remove from product object
+    $(this).closest ('tr').remove();     // remove row from table
+});
+
+
+                    // var A = Object.keys(product)
+                    //  var B = Object.values(product)
+
+        // $('#dlt').change('.one', function () {
+            // if ($(this).prop('checked')) {
+
+                // $('.one').prop('disabled',false)
+                // $(this.prop('tr')).remove()
+                // $('#result').html('')
+
+                // $('#result').html('')
+
+            }
+            // else {
+                // $('#dlt').prop('disabled',true)     
+                // call()
+            // }}
+  )
+    
+   
+
+    // function show()
+    
+    // {
+    //     delete product['CS1']
+    // }
+</script>
+<html>
+
+<body onload="call()">
+    <center>
+        <h2>City Bazaar</h2>
+        <p>Main Market Road, Near Central Park, Lucknow - 226001</p>
+        <p>Phone: +91-9876543210 | Email: citybazaar@example.com</p>
+        <hr>
+    </center>
+
+    <center>
+        <!-- <input type="text" id="txt" > -->
+        <div id="result"></div>
+
+        <!-- <input type="checkbox" id="dlt">delete -->
+    </center>
+
+</body>
+
+</html>

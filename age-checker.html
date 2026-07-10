@@ -1,0 +1,18 @@
+<script>
+    function call()
+    {
+    if(txt.value>=18 && txt.value<=30)
+{
+    result.innerHTML=`correct`
+}
+else
+{
+      result.innerHTML=` not correct`
+}
+    }
+</script>
+<html>
+    <h1>enter your age </h1>
+    <input type="text" id="txt" placeholder="enter age" onkeyup="call()" >
+    <div id="result"></div>
+</html>

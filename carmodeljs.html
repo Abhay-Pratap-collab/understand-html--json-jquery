@@ -1,0 +1,101 @@
+<script>
+function fillmodel()
+{
+    var i=car.selectedIndex
+
+    switch(i)
+    {
+        case 1:
+            var mahindramodel=[['XUV700',1500000],['balero',1800000]]
+         fillDD(mahindramodel)
+         break;
+
+         case 2:
+            var hyundaimodel=[['Creta',2000000],['Venue',1800000]]
+         fillDD(hyundaimodel)
+         break;
+
+         case 3:
+            var tatamotorsmodel=[['Punch',1200000],['Nexon',1300000]]
+         fillDD(tatamotorsmodel)
+         break;
+
+    }
+}
+function fillDD(model_array)
+{
+    removeItems()
+for(i=0;i<model_array.length;i++)
+         {
+            var opt=document.createElement('option')
+            opt.text=model_array[i][0]
+            opt.value=model_array[i][1]
+             model.add(opt)
+         }
+
+}
+function removeItems()
+{
+    for(i=model.options.length;i>=1;i--)
+{
+    model.remove(i)
+}
+
+}
+
+
+function show()
+{
+   var i=car.selectedIndex
+   var j=model.selectedIndex
+   var cn=car.options[i].text
+   var cm=model.options[j].text
+   var price=parseInt(model.options[j].value)
+   var tax=price*28/100
+   var ins=price*12/100
+   var rto=price*8/100
+   var tp=parseInt(price)+parseInt(tax)+parseInt(ins)+parseInt(rto)
+   var htm=`<table border='1' cellspacing='0'  width='40%'>`
+    htm+=`<caption><h3>${cm} on road price</h3></caption>`
+    htm+=`<tr><th><img src='Mahindra logo.png' width='100'></th></tr>`
+    htm+=`<tr><th><img src='${cm}.png' width='100'></th></tr>`
+    htm+=`</table>`
+    htm+=`<table border='1' cellspacing='0' width='40%'`
+    htm+=`<tr><td><b>base price:</b></td><td align='right'>&#8377;${price.toFixed(2)}</td></tr>`
+    htm+=`<tr><td><b>GST[28%]:</b></td><td align='right'> &#8377;${tax.toFixed(2)}</td></tr>`
+    htm+=`<tr><td><b>Insurance:</b></td><td align='right'> &#8377;${ins.toFixed(2)}</td></tr>`
+    htm+=`<tr><td><b>RTO[8%]:</b></td><td align='right'> &#8377;${rto.toFixed(2)}</td></tr>`
+    htm+=`<tr><td><b>Net Amount:</b></td><td align='right'>&#8377;${tp.toFixed(2)}</td></tr>`
+
+
+  
+
+
+result.innerHTML=htm
+
+
+}
+
+
+
+</script>
+<html>
+    <center>
+    <b>CARS:</b><br><br>
+    <select id="car" onchange="fillmodel()">
+        <option>-select carcompany name-</option>
+        <option>Mahindra</option>
+        <option>Hyundai</option>
+        <option>Tata motors</option>
+    </select><br><br>
+
+<b>MODELS:</b><br><br>
+<select id="model" onchange="show()">
+    <option>-select models-</option>
+</select><br><br>
+
+<div id="result">
+
+</div>
+    </center>
+</html>

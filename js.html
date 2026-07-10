@@ -1,0 +1,43 @@
+<!-- <script>
+function simple()
+{
+ var interst=txt1.value*txt2.value*txt3.value/100
+ result.innerHTML=interst
+}
+
+</script>
+<html>
+<input type="text" id="txt1" placeholder="principal..."> principal<br><br>
+<input type="text" id="txt2" placeholder="rate..."> rate<br><br>
+<input type="text" id="txt3" placeholder="time.."> time<br><br>
+<input type="button" value="simple interst" onclick="simple()"/><br><br>
+<div id="result">see  interst here..</div>
+</html> -->
+
+<script>
+    function addname() {
+        // Now 'user_name' refers to the input element directly
+        var opt = document.createElement('option');
+        
+        opt.text = names.value;
+        opt.value = names.value;
+        
+        add.add(opt);
+        
+        // Clear the input
+        names.value = "";
+        ex.value=""
+
+    }
+</script>
+
+<html>
+    <body>
+        <input type="text" placeholder="names enters" id="names">
+        <input type="button" value="add name" onclick="addname()">
+        
+        <select id="add" >
+            <option value="ex">--select names--</option>
+        </select>
+    </body>
+</html>

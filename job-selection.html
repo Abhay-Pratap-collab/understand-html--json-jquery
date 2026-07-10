@@ -1,0 +1,137 @@
+<script>
+
+    var students = {
+        'R100': { studentname: 'Pratap', expi: '2', gender: 'Male', mobile: '984656137', email: 'pt859674@gmail.com', dob: '18-Dec-1987', hp: '90%', sp: '89%', grd: 'B.Tech', gyear: '2012', gp: '70%', ccompany: 'Tata', post: 'Sales Executive' },
+
+        'R101': { studentname: 'Anjali', expi: '3', gender: 'Female', mobile: '9876543210', email: 'anjali.k@xyz.com', dob: '05-Mar-1990', hp: '92%', sp: '88%', grd: 'MBA', gyear: '2013', gp: '75%', ccompany: 'Infosys', post: 'HR Manager' },
+
+        'R102': { studentname: 'Rahul', expi: '2', gender: 'Male', mobile: '9123456789', email: 'rahul.verma@abc.com', dob: '21-Jul-1988', hp: '85%', sp: '90%', grd: 'B.Com', gyear: '2011', gp: '68%', ccompany: 'HDFC Bank', post: 'Accountant' },
+
+        'R103': { studentname: 'Tanya', expi: '10', gender: 'Female', mobile: '9988776655', email: 'sneha.sharma@xyz.com', dob: '12-Nov-1992', hp: '95%', sp: '91%', grd: 'B.Sc', gyear: '2014', gp: '72%', ccompany: 'Wipro', post: 'Software Engineer' },
+
+        'R104': { studentname: 'Arjun', expi: '5', gender: 'Male', mobile: '9012345678', email: 'arjun.mishra@abc.com', dob: '03-Jan-1989', hp: '88%', sp: '86%', grd: 'BBA', gyear: '2010', gp: '65%', ccompany: 'Reliance', post: 'Marketing Executive' }
+
+        , 'R105': { studentname: 'Vikash', expi: '4', gender: 'Male', mobile: '9012345678', email: 'arjun.mishra@abc.com', dob: '03-Jan-1989', hp: '40%', sp: '76%', grd: 'BA', gyear: '2018', gp: '75%', ccompany: 'Reliance', post: 'Marketing Executive' }
+    };
+    function rg() {
+        var t = exp.value
+        ex.innerHTML = t
+    }
+
+    function show() {
+        var K = Object.keys(students)
+        K.forEach(element => {
+            students[element]['rollno'] = element
+
+        })
+
+
+        // var K = Object.keys(students)
+
+        // k.forEach(element => {
+        //     students[element]['rollno'] = element  // add roll number in var student using coding 
+        // })
+        info(students)
+        // console.log(students)
+    }
+    function search() {
+
+        var V = Object.values(students)
+        var data = V.filter((item, i) => {
+            return (
+
+
+                (postSelect.value === " " || item.post.toLowerCase().startsWith(postSelect.value.toLowerCase())) &&
+                (ten.value ==="" || parseFloat(item.hp) >= parseFloat(ten.value))
+                &&
+                (t.value === '' || parseFloat(item.sp) >= parseFloat(t.value)) &&
+                (gp.value === '' || parseFloat(item.gp) >= parseFloat(gp.value)) &&
+                parseInt(item.expi) >= parseInt(exp.value)
+
+
+
+            )
+        })
+        info(data)  
+
+    }
+
+    function info(data) {
+
+        var K = Object.keys(data)
+        var V = Object.values(data)
+        var htm = `<table border='1' cellspacing='0'  bgcolor="#f9f9f9" align="center" >`
+        htm += `<caption><h1> Job Selection  </h1></caption>`
+        htm += `<tr bgcolor="lightyellow" align='center'>
+            <td><b>SN</b></td>         
+            <td><b> Resume number </b></td>
+             <td><b>Student Name</b></td>
+             <td><b>Gender</b></td>
+             <td><b>Mobile number</b></td>
+            <td><b>Email Id </b></td>
+            <td width='300'><b>DOB</b></td>
+            <td><b>10th percentage </b></td>
+            <td><b>12th Percentage</b></td>
+            <td><b>Graduation</b></td>
+            <td><b>Greaduation Compelte Year</b></td>
+            <td><b>C.G.P</b></td>
+            <td><b>Company</b></td>
+            <td><b>Post</b></td> 
+             <td><b>experience</b></td>`
+        V.map(function (item, i) {
+            htm += `<tr><td>${i + 1}</td>
+                    <td>${item.rollno}</td>
+                 <td>${item.studentname}</td>
+                 <td>${item.gender}</td>
+                 <td>${item.mobile}</td>
+                 <td>${item.email}</td>
+                 <td width='20%'>${item.dob}</td>
+                 <td>${item.hp}</td>
+                 <td>${item.sp}</td>
+                 <td>${item.grd}</td>
+                 <td>${item.gyear}</td>
+                 <td>${item.gp}</td>
+
+                 <td>${item.ccompany}</td>
+                 <td>${item.post}</td>
+                 <td>${item.expi}</td>
+
+                 </tr>
+             `
+        })
+        htm += `</table>`
+        result.innerHTML = htm
+
+
+
+
+
+
+    }
+
+
+</script>
+<html>
+
+<body onload="show()">
+    <select id="postSelect">
+
+        <option>--select post--</option>
+        <option value="Sales Executive">Sales Executive</option>
+        <option value="HR Manager">HR Manager</option>
+        <option value="Accountant">Accountant</option>
+        <option value="Software Engineer">Software Engineer</option>
+        <option value="Marketing Executive">Marketing Executive</option>
+    </select>
+    <input type="text" id="ten" placeholder="high school percentage..">
+    <input type="text" id="t" placeholder="12th percentage..">
+    <input type="text" id="gp" placeholder="Graduation percentage..">
+    <input type="range" min="1" max="10" value="1" id="exp" onchange="rg()">
+    <div id="ex"></div>
+
+
+    <input type="button" value="search" onclick="search()">
+    <div id="result"></div>
+</body>
+
+</html>

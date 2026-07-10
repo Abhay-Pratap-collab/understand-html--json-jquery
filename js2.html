@@ -1,0 +1,44 @@
+<script>
+    function answer()
+    {
+
+        var a=parseFloat(physics.value)
+        var b=parseFloat(chemistry.value)
+        var c=parseFloat(math.value)
+        var d=parseFloat(hindi.value)
+        var e=parseFloat(english.value)
+        var x=a+b+c+d+e
+        var r=x/500*100
+        result.innerHTML=` ${x}`
+        per.innerHTML=` ${r}`
+
+        if(r>60)
+        {
+            grade.innerHTML='A'
+        }
+        else
+        {
+            grade.innerHTML='fail'
+        }
+    }
+          
+</script>
+<html>
+
+    <center>
+        <h1><b><u><i>Report card</i></u></b></h1>
+    </center>
+
+<input type="text" id="physics" placeholder="physics.."><b><i>physics</i></b><br><br>
+<input type="text" id="chemistry" placeholder="chemistry.."><b><i>chemistry</i></b><br><br>
+<input type="text" id="math" placeholder="math.."><b><i>math</i></b><br><br>
+<input type="text" id="hindi" placeholder="hindi.."><b><i>hindi</i></b><br><br>
+<input type="text" id="english" placeholder="english.."><b><i>english</i></b><br><br>
+<input type="button" value="click here.." onclick="answer()"><br><br>
+<b><i>result:</i></b>
+    <span id="result"></span><br>
+<b><i>percentage:</i></b>
+    <span id="per"></span><br>
+<b><i>grade:</i></b>
+    <span id="grade"></span>
+</html>

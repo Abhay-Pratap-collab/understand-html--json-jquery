@@ -1,0 +1,29 @@
+<script>
+  function call()
+  {
+    var i=movie.selectedIndex
+    switch(i)
+    {
+      case 1:
+      var comedy=[`<a href="https://youtu.be/TIQ5hrfermg?si=7TpUW3r9WEXJj0pW"><img src="hera pheri.jpg" width="30%" height="20%"></a>`]
+        fillDD(comedy)
+        break;
+   
+      }
+      
+
+  }
+
+ function fillDD(array)
+  {
+    poster.innerHTML=array.join("")
+  }
+</script>
+<html>
+  <select  id="movie" onchange="call()">
+    <option>--selsect--</option> 
+     <option>comedy</option>
+
+  </select>
+  <div id="poster"></div>
+</html>

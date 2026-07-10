@@ -1,0 +1,24 @@
+<script>
+    function call()
+    {
+        var i=1
+        var msg=''
+        do{
+            if(i%2==0)
+        {
+            msg=msg+`<div><font color="red"> ${i} gwalior </font><div>`
+        }
+        else
+        {
+             msg=msg+`<div><font color="green"> ${i} gwalior </font><div>`
+        }
+        i++
+
+        }while(i<=5);
+        result.innerHTML=msg
+    }
+</script>
+<html>
+    <input type="button" value="click here" onclick="call()">
+    <div id="result">see here</div>
+</html> 

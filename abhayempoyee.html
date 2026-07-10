@@ -1,0 +1,71 @@
+<script>
+    function show()
+
+    {
+        var a=parseInt(salary.value)
+        var hra=parseFloat(hrasalary.value)
+        var da=parseInt(dasalary.value)
+        var na=parseInt(nasalary.value)
+        var g=parseInt(gr.value)
+
+            if(salary.value>=30000 && salary.value<=50000)
+            {
+                 da=a*25/100
+                 hra=a*16/100
+                 na=da+hra+a
+                 g='C'
+                 result.innerHTML=`&#8377; ${a}`
+                 hrasalary.innerHTML=`&#8377; ${hra}`
+                dasalary.innerHTML=`&#8377; ${da}`
+                nasalary.innerHTML=`&#8377; ${na}`
+                gr.innerHTML=g
+                 
+            }
+            else if(salary.value>=51000 && salary.value<=70000)
+            {
+                da=a*25/100
+                 hra=a*16/100
+                  na=da+hra+a
+                  result.innerHTML=a
+                 hrasalary.innerHTML=hra
+                dasalary.innerHTML=da
+                nasalary.innerHTML=na
+                gr.innerHTML=g
+                 g='B'
+            }
+            else if(salary.value>=71000  && salary.value<=90000)
+            {
+                  da=a*35/100
+                 hra=a*26/100
+                  na=da+hra+a
+                  result.innerHTML=a
+                 hrasalary.innerHTML=hra
+                dasalary.innerHTML=da
+                nasalary.innerHTML=na
+                gr.innerHTML=g
+                 g='A'
+            }
+
+
+    }
+
+    
+</script>
+<html>
+    <input type="text" name="salary "id="salary" placeholder="entersalary">
+    <input type="button" value="click here " onclick="show()"><br><br> 
+    <b>salary</b>
+    <span id="result"></span><br>
+    <b>Hra of salary</b>
+    <span id="hrasalary"></span><br>
+    <b>Da of salary</b>
+    <span id="dasalary"></span><br>
+    <b>na of salary</b>
+    <span id="nasalary"></span><br>
+     <b>ga of salary</b>
+    <span id="gr"></span>
+   
+
+
+
+</html>

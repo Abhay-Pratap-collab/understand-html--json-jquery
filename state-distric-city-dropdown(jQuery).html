@@ -1,0 +1,83 @@
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
+
+<script>
+    $(document).ready(function ()
+{
+    $('#state').change(function()
+    {
+
+    var i=$('#state :selected').index()
+    switch(i)
+    {
+        case 1:
+        var u=[['Jaloun'],['Jhansi']]
+        fillDD(u)
+        break;
+    }
+}
+)
+function fillDD(city_enter)
+{
+    $('#distric').empty()
+            $('#distric').append($('<option>').text('city'))
+
+    city_enter.forEach(city => {
+
+        $('#distric').append($('<option>').text([city[0]]))
+        
+    });
+}
+$('#distric').change(function()
+{
+         var i=$('#state :selected').index()
+         var j=$('#distric :selected').index()
+         switch(j)
+         {
+            case 1:
+                var c=[['Orai'],['kanpur']]
+                fillAA(c)
+                break;
+        }
+})
+function fillAA(distric_array)
+{
+    $('#city').empty()
+    $('#city ').append($('<option>').text('city'))
+    distric_array.forEach(city=>
+    {
+                $('#city').append($('<option>').text([city[0]]))
+
+    }
+    )
+}
+})
+ </script>
+ <html>
+    <body bgcolor="Orange">
+        
+        <center>
+            <h1><b>RRB Exam City </b></h1>
+            <h2>Candidate Slip</h2>
+            <h3>Thankyou</h3>
+            </center>
+            <hr>
+<center>
+    <select  id="state">
+        <option>--select State--</option>
+        <option>Utter Pradesh</option>
+        <option>Madhay Pradesh</option>
+
+    </select><br><br><br>
+    <select  id="distric">
+        <option>--select distric--</option>
+
+    </select><br><br><br>
+     <select  id="city">
+        <option>--select City--</option>
+
+    </select>
+    </center>
+    </body>
+    </html>
+
+

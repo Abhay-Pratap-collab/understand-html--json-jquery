@@ -1,0 +1,147 @@
+<!-- <script>
+  function call()
+  {
+    var i=10
+    document.addEventListener("wheel",function(event)
+  {
+    // console.log(event.deltaY)
+    if(event.deltaY>=0)
+  {
+    i++
+  }
+  else 
+  {
+    i--
+  }
+result.innerHTML=i
+if(result.innerHTML==300)
+{
+
+msg.innerHTML=`hello`
+
+}
+else if(result.innerHTML<300)
+{
+  msg.innerHTML=``
+}
+
+  })
+  }
+</script>
+<html>
+  <body onload="call()">
+    <h1 id="result"></h1>
+    <font color="red" id="msg"></font>
+
+  </body>
+</html> -->
+
+<!-- <script>
+  function call()
+  {
+
+  
+   var a = [[1, 2, 1, 24], [8, 11, 9, 4], [7, 0, 7, 27], [7, 4, 28, 14], [3, 10, 26, 7]];
+   var b=''
+  for(var i=0;i<a.length;i++)
+{
+    b += `<b>Row ${i}:</b> <br>`// for row 
+   for(var j=0;j<a[i].length;j++)
+   {
+b+=a[i][j] +'<br>'  }
+b+='<br>'
+
+  result.innerHTML=`<br>${b}` 
+  }
+ 
+  }
+</script>
+<html>
+  <input type="button" value="click here" onclick="call()">
+  <h1 id="row"></h1>
+  <h1 id="result"></h1>
+</html> -->
+
+<!-- <script>
+  function call()
+  {
+var arr=[2,2]
+var sum=arr.reduce((a,b)=>a+b)
+var mul= arr.reduce((a,b)=>a*b)
+
+ result.innerHTML=sum+mul
+
+  }
+</script>
+<html>
+  <input type="button" value="click here" onclick="call()">
+  <h1 id="result"></h1>
+</html> -->
+
+
+<!-- <script>
+ var arr=[]
+function  call()
+  {
+   
+    var item=parseInt(txt.value)
+    var sum=arr.push(item)
+    txt.value=''// for remove the value what is enter the txt 
+  result.innerHTML=arr.join(',')
+  }
+  
+</script>
+<html>
+  <body>
+    
+  
+  <input type="button" value="add" onclick="call()">
+  <input type="text"  id="txt" >
+  <h1 id="result"></h1>
+</body>
+  </html>
+  
+  <script>
+    var a='02594687768'
+    var str=a.split("")
+    var x=''
+    for( i=0;i<str.length;i++)
+{
+        if(str[i]%2==0 &&str[i-1]%2==0)
+        {
+                x+="-"+str[i]
+        }
+        else{
+            x+=str[i]
+        }
+}
+    console.log(x)
+</script> -->
+
+
+
+
+<!-- <script>
+  function call()
+  {
+    var b=''
+var arr1=[3, 'a', 'a', 'a', 2, 3, 'a', 3, 'a', 2, 4, 9, 3];
+var str=arr1.toString()
+for(var i=0;i<str.length;i++)
+{
+  for(var j=i+1;j<arr1.length;j++)
+{
+  if(arr1[i]==arr1[j])
+{
+  b+=arr1[j]
+}
+}
+}
+result.innerHTML=b
+
+  }
+</script>
+<html>
+  <input type="button" value="click" onclick="call()">
+  <h1 id="result"></h1>
+</html> -->

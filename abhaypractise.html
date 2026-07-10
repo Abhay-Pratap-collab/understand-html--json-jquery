@@ -1,0 +1,150 @@
+<!-- <script>
+    function showposter()
+    {
+        var i=movies.selectedIndex
+       switch (i) 
+       {
+        case 1:
+          var action = [
+            '<a href="https://www.youtube.com/watch?v=EXeTwQWrcwY" ><img src="the dark knight.png" width="200" height="300"></a>',
+            '<a href="https://www.youtube.com/watch?v=7TavVZMewpY" ><img src="deadpool and wolverine.png" width="200" height="300"></a>',
+            '<a href="https://www.youtube.com/watch?v=szby7ZHLnkA" ><img src="sonic.png" width="200" height="300"></a>'
+          ]
+          fillDD(action)
+          break;
+
+
+        case 2:
+          var drama = [
+            '<a href="https://www.youtube.com/watch?v=2QKg5SZ_35I" target="blank"><img src="jumanji.png" width="200" height="300"></a>',
+            '<a href="https://www.youtube.com/watch?v=0P1hzL1uGvY" target="blank" ><img src="mr bean.png" width="200" height="300"></a>',
+            '<a href="https://www.youtube.com/watch?v=eisKxhjBnZ0" target="blank"><img src="minions.png" width="200" height="300"></a>',
+            '<a href="https://youtu.be/RFDGM-dkyug?si=bAygLY5ArF5G3ZE4" target="blank"><img src="kabhi khushi kbhi ghum.png" width="200" height="300"></a>'
+          ]
+          fillDD(drama)
+          break;
+            case 3:
+          var horror = [
+            '<a href="https://www.youtube.com/watch?v=k10ETZ41q5o" target="blank"><img src="conjuring.png" width="200" height="300"></a>',
+            '<a href="https://www.youtube.com/watch?v=FnCdOQsX5kc" target="blank"><img src="it.png" width="200" height="300"></a>',
+            '<a href="https://www.youtube.com/watch?v=pzD9zGcUNrw" target="blank"><img src="nun.png" width="200" height="300"></a>'     
+          ]
+          fillDD(horror)
+          break;
+
+          case 4:
+            var comedy =[
+                '<a href="https://youtu.be/iFkoP8y9648?si=1KZDrMb8VBwSCefH"target="blank"><img src="3 idiots.png" width="200" height="300"></a>',
+                '<a href="https://youtu.be/TmxYlA26Jr4?si=cwwDAYTR_vBNbDyn"target="blank"><img src="phir hera pheri.png" width="200" height="300"></a>',
+                '<a href="https://youtu.be/iCtWBMzEGsU?si=R4Rucq-kML7DYRmt"target="blank"><img src="houseful.png" width="200" height="300"></a>',     
+            ]
+            fillDD(comedy)
+            break;
+      }
+    
+
+    function fillDD(array) 
+    {
+      poster.innerHTML = array.join("");
+    }
+}
+    
+</script>
+<html>
+
+    <center>
+        <h1><b><u>MOVIES POSTER</u></b></h1>
+        <select id="movies" onchange="showposter()">
+         <option>-select category-</option>
+        <option>action</option>
+        <option>drama</option>
+        <option>horror</option>
+        <option>comedy</option>        
+    </select><br><br>
+ <div id="poster"></div>
+          
+   </center>
+
+</html> -->
+
+
+
+<!-- <script>
+  function call()
+  {
+    var max=0
+    var arr=['a','a','a','a','a','a','b','b',1,1,1,1,1,1,2,3,3 ]
+    for(var i=0;i<arr.length;i++)
+  {
+    var c=0;
+    for(var j=i;j<arr.length;j++)
+  {
+    if(arr[i]==arr[j])
+  {
+    c++
+    
+    if(c>max)
+  {
+    max=c
+    result.innerHTML=`${arr[i]} , number of times ${max}`
+    
+  }
+  
+  }
+
+  }
+  }
+
+  }
+</script>
+<
+html>
+<input type="button" value="click" onclick="call()">
+<h1 id="result"></h1>
+
+
+</html> -->
+
+<!-- <script>
+  function call()
+  {
+
+  
+  var arr=[1,2,3,1,2,4,5,6]
+ 
+  var t=arr.filter((ele,index,arr)=>arr.indexOf(ele)!=index
+
+
+)
+result.innerHTML=t
+  }
+</script>
+<html>
+<input type="button" value="click" onclick="call()">
+<h1 id="result"></h1>
+
+
+</html> -->
+
+<!-- <script>
+  function call() {
+    var ans = []
+    var color = ["Blue ", "Green", "Red", "Orange", "Violet", "Indigo", "Yellow "];
+    var o = ["th", "st", "rd", "th", "th", "th", "th"]
+    for (var i = 0; i < color.length; i++) {
+
+
+      ans += `${i + 1}   ${o[i]} choice ${color[i]}<br>`
+    }
+    result.innerHTML = ans
+
+  }
+</script>
+<html>
+<input type="button" value="click" onclick="call()">
+<h1 id="result"></h1>
+
+</html> -->
+
+
+

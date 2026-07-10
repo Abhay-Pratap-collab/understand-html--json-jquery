@@ -1,0 +1,206 @@
+<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#btn').click(function (event) {
+            var roll = $('#r').val()
+            // var sname = $('#sn').val()
+            var sname = $('#sn').val().toUpperCase();
+            var fname = $('#fn').val().toUpperCase();
+            var mname = $('#mn').val().toUpperCase();
+            var dob = $('#d').val()
+            var gnd = $('#gend :selected').index()
+            var hmarks = parseInt($('#h').val())
+
+            var emarks = parseInt($('#e').val())
+            var mmarks = parseInt($('#m').val())
+            var smarks = parseInt($('#s').val())
+            var stmarks = parseInt($('#st').val())
+            var h1 = hmarks
+            var e1 = emarks
+            var m1 = mmarks
+            var s1 = smarks
+            var st = stmarks
+            if (hmarks < 33) {
+                h1 = `<font color='red'>${hmarks}</font>`
+
+            }
+            if (emarks < 33) {
+                e1 = `<font color='red'>${emarks}</font>`
+            }
+            if (smarks < 33) {
+                s1 = `<font color='red'>${smarks}</font>`
+            }
+            if (stmarks < 33) {
+                st1 = `<font color='red'>${stmarks}</font>`
+            }
+
+            var total = hmarks + emarks + smarks + stmarks + mmarks
+            var per = (total / 500 * 100).toFixed(2)// set decimal value
+            var grade = []
+            if (per >= 90 && per <= 100) {
+                grade += `<font color='green'><b>A</b></font> `
+
+            }
+            else if (per >= 70 && per <= 89) {
+                grade += `<font color='yellow'><b>B </b></font>`
+            }
+            else if (per >= 0 && per <= 69) {
+                grade += `<font color='red'><b>C</b></font>`
+            }
+            if (mmarks < 33) {
+                m1 = `<font color='red'>${mmarks}</font>`
+            }
+
+            var pre = ''
+
+            var fs = ''
+            if (gnd == 1) {
+                pre = 'Mr'
+                fs = "s/o"
+
+            }
+            else {
+                pre = 'Miss'
+                fs = 'd/o'
+            }
+
+            // for first table 
+            var h = ` <table bgcolor="bisque"  border="1" width="50%" cellpadding="1">`
+            h += `<tr> <td width="25%"><img src="CBSE logo.png"  width="50%"></td>
+    <td><b>Central Board of Secondary Education</b></td>
+</tr>
+`
+            h += `</table>`
+            // for second table 
+            h += `<table bgcolor="bisque"  border="1" width="50%">`
+            h += `<tr>
+        <td><b>Roll Number : ${roll}<br>
+            <b>Name : </b>${pre} ${sname}&nbsp; ${fs}  &nbsp; ${fname} <br>
+             <b>Mother Name : ${mname}</td>
+</tr>`
+            h += `</table>`
+            //for third table 
+            h += `<table bgcolor="bisque"  border="1" width='50%' cellpadding='1' cellspacing='0'> 
+    <tr><td><b>Subject Code</b></td>
+    <td><b>Subject</b></td>
+    <td><b>Min</b></td>
+    <td><b>Max</b></td>
+    <td><b>Obtain</b></td></tr>`
+            h += `<tr><td>048</td>
+    <td>Hindi</td>
+    <td>35</td>
+    <td>100</td>
+    <td>${h1}
+        </td></tr>`
+            h += `<tr><td>057</td>
+    <td>Englsih</td>
+    <td>35</td>
+    <td>100</td>
+    <td>${e1}
+        </td></tr>`
+            h += `<tr><td>098</td>
+    <td>Math</td>
+    <td>35</td>
+    <td>100</td>
+    <td>${mmarks}
+        </td></tr>`
+            h += `<tr><td>047</td>
+    <td>Science</td>
+    <td>35</td>
+    <td>100</td>
+    <td>${s1}
+        </td></tr>`
+            h += `<tr><td>012</td>
+    <td>Social</td>
+    <td>35</td>
+    <td>100</td>
+    <td>${st1}
+
+        </td></tr></table>`
+            // for fourth table 
+            h += `<table border='1' width='50%' bgcolor="bisque">`
+            h += `<tr><td>Total</td><td>${total}<b>/500</b></td></tr>`
+            h += `<tr><td><b>Percentage</b></td><td>${per}</td></tr>`
+            h += `<tr><td><b>Grade</b></td><td>${grade}</td></tr>`
+            h += `</table>`
+            result.innerHTML = h
+
+        })
+
+    })
+
+</script>
+<html>
+
+<body>
+    <center>
+        <form>
+            <table>
+                <caption>
+
+                    <h1><span><u>Student&nbsp;registration</u></span></h1>
+                </caption>
+                <tr>
+                    <td><b>Roll Number</b></td>
+                    <td><input required type="text" name="r" id="r"></td>
+                </tr>
+                <tr>
+                    <td><b>Student Name</b></td>
+                    <td><input required pattern="[A-Z a-z]+" type="text" name="sn" id="sn"></td>
+                </tr>
+                <tr>
+                    <td><b>Father Name</b></td>
+                    <td><input type="text" name="fn" id="fn"></td>
+                </tr>
+                <tr>
+                    <td><b>Mother Name</b></td>
+                    <td><input type="text" name="mn" id="mn"></td>
+                </tr>
+                <tr>
+                    <td><b>DOB</b></td>
+                    <td><input type="date" name="d" id="d"></td>
+                </tr>
+                <tr>
+                    <td><b>Gender</b></td>
+                    <td><select id="gend">
+                            <option>--select gender--</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Hindi</b></td>
+                    <td><input type="text" name="h" id="h"></td>
+                </tr>
+                <tr>
+                    <td><b>Englsih</b></td>
+                    <td><input type="text" name="e" id="e"></td>
+
+                </tr>
+                <tr>
+                    <td><b>Math</b></td>
+                    <td><input type="text" name="m" id="m"></td>
+                </tr>
+                <tr>
+                    <td><b>Science</b></td>
+                    <td><input type="text" name="s" id="s"></td>
+                </tr>
+                <tr>
+                    <td><b>Social</b></td>
+                    <td><input type="text" name="st" id="st"></td>
+                </tr>
+
+            </table>
+        </form>
+        <input type="button" value="submit" id="btn">
+        <h1 id="result"></h1>
+        <div id="gr"></div>
+        <!-- <div id="h1"></div> -->
+
+        <br><br><br>
+        <!-- <img src="CBSEback.png" width="70%" height="600"> -->
+    </center>
+</body>
+
+</html>

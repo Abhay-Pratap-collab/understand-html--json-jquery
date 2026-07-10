@@ -1,0 +1,542 @@
+    <!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Ram Misdhar Bhandar | Traditional Indian Sweets</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        sweet: {
+                            primary: '#d4a017',
+                            dark: '#b8860b',
+                            secondary: '#8b4513',
+                            accent: '#ff6b6b',
+                            bgDark: '#2c1810',
+                            light: '#fff8f0',
+                            cream: '#fef3e2',
+                            gold: '#ffd700',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 2s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'hero-float': 'heroFloat 4s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Keyframes & Scrollbar (Not natively handled by Tailwind utility strings) */
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-30px, -30px); }
+        }
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #fef3e2; }
+        ::-webkit-scrollbar-thumb { background: #d4a017; border-radius: 5px; }
+        
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-sweet-light text-sweet-bgDark font-sans antialiased overflow-x-hidden">
+
+    <!-- Offer Banner -->
+    <div class="relative bg-gradient-to-r from-sweet-primary to-sweet-secondary text-white py-3 text-center font-medium overflow-hidden z-[1010]">
+        <div class="absolute top-0 left-[-100%] w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent anonymity animate-shimmer"></div>
+        <span class="relative z-10">🎉 Special Offer: Get 20% OFF on orders above ₹500 | Free Delivery within 5km 🎉</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-[1000] px-[5%] py-4 flex justify-between items-center transition-all duration-400">
+        <a href="#" class="flex items-center gap-3 no-underline">
+            <div class="w-12 h-12 bg-gradient-to-br from-sweet-primary to-sweet-secondary rounded-full flex items-center justify-center text-white text-xl animate-pulse-slow">
+                <i class="fas fa-om"></i>
+            </div>
+            <div class="leading-tight">
+                <h3 class="font-serif font-bold text-xl text-sweet-bgDark">Shree Ram</h3>
+                <span class="text-[0.75rem] text-sweet-secondary font-medium tracking-widest uppercase block">Mindhan Bhandar</span>
+            </div>
+        </a>
+        <ul id="navLinks" class="hidden md:flex gap-8 items-center list-none">
+            <li><a href="#home" class="font-medium text-[0.95rem] transition-colors duration-300 hover:text-sweet-dark">Home</a></li>
+            <li><a href="#about" class="font-medium text-[0.95rem] transition-colors duration-300 hover:text-sweet-dark">About</a></li>
+            <li><a href="#products" class="font-medium text-[0.95rem] transition-colors duration-300 hover:text-sweet-dark">Sweets</a></li>
+            <li><a href="#testimonials" class="font-medium text-[0.95rem] transition-colors duration-300 hover:text-sweet-dark">Reviews</a></li>
+            <li><a href="#contact" class="font-medium text-[0.95rem] transition-colors duration-300 hover:text-sweet-dark">Contact</a></li>
+        </ul>
+        <button id="mobileMenuBtn" class="block md:hidden bg-transparent border-none text-2xl cursor-pointer text-sweet-bgDark">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 bg-black/50 z-[998] hidden opacity-0 transition-opacity duration-300">
+        <div class="fixed top-0 right-0 w-64 h-full bg-white p-6 shadow-xl z-[999] transform translate-x-full transition-transform duration-300">
+            <button id="closeMenuBtn" class="text-2xl text-sweet-bgDark mb-6 float-right"><i class="fas fa-times"></i></button>
+            <ul class="flex flex-col gap-6 list-none clear-both pt-8">
+                <li><a href="#home" class="mobile-link text-lg font-medium text-sweet-bgDark block">Home</a></li>
+                <li><a href="#about" class="mobile-link text-lg font-medium text-sweet-bgDark block">About</a></li>
+                <li><a href="#products" class="mobile-link text-lg font-medium text-sweet-bgDark block">Sweets</a></li>
+                <li><a href="#testimonials" class="mobile-link text-lg font-medium text-sweet-bgDark block">Reviews</a></li>
+                <li><a href="#contact" class="mobile-link text-lg font-medium text-sweet-bgDark block">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen bg-gradient-to-br from-sweet-primary/10 to-sweet-secondary/5 flex flex-col md:flex-row items-center px-[5%] pt-36 pb-20 relative overflow-hidden" id="home">
+        <!-- Floating Elements -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none">
+            <div class="absolute text-3xl opacity-15 left-[10%] top-[20%] animate-float">🪔</div>
+            <div class="absolute text-3xl opacity-15 left-[5%] top-[60%] animate-float [animation-delay:1s]">🍬</div>
+            <div class="absolute text-3xl opacity-15 right-[15%] top-[30%] animate-float [animation-delay:2s]">🎊</div>
+            <div class="absolute text-3xl opacity-15 right-[10%] bottom-[20%] animate-float [animation-delay:3s]">✨</div>
+        </div>
+
+        <div class="max-w-2xl z-10 text-center md:text-left">
+            <div class="inline-flex items-center gap-2 bg-sweet-cream px-5 py-2 rounded-full text-[0.85rem] text-sweet-secondary mb-6 border border-sweet-primary/30 font-medium mx-auto md:mx-0">
+                <i class="fas fa-star"></i> Since 1985 - Trusted by Generations
+            </div>
+            <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-sweet-bgDark">
+                Taste the Tradition at <span class="text-sweet-dark relative inline-block">Shree Ram<span class="absolute bottom-1 left-0 w-full h-2 bg-sweet-primary/30 -z-10 rounded"></span></span>
+            </h1>
+            <p class="text-base md:text-lg text-gray-600 mb-8 leading-relaxed">
+                Authentic Indian sweets crafted with pure ghee, fresh ingredients, and decades of love. From classic Motichoor Laddoos to royal Kaju Katli, every bite is a celebration of flavor.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                <a href="#products" class="inline-flex items-center gap-2 bg-gradient-to-r from-sweet-primary to-sweet-dark text-white px-8 py-3.5 rounded-full font-semibold text-[0.95rem] shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+                    <i class="fas fa-shopping-bag"></i> Order Now
+                </a>
+                <a href="#contact" class="inline-flex items-center gap-2 bg-transparent text-sweet-bgDark px-8 py-3.5 rounded-full font-semibold text-[0.95rem] border-2 border-sweet-primary hover:bg-sweet-primary hover:text-white transition-all duration-300 hover:-translate-y-0.5">
+                    <i class="fas fa-phone"></i> Call Us
+                </a>
+            </div>
+            <div class="flex gap-10 mt-12 pt-8 border-t border-sweet-primary/20 justify-center md:justify-start">
+                <div>
+                    <h4 class="font-serif text-3xl font-bold text-sweet-dark">39+</h4>
+                    <p class="text-[0.85rem] text-gray-500">Years of Trust</p>
+                </div>
+                <div>
+                    <h4 class="font-serif text-3xl font-bold text-sweet-dark">50+</h4>
+                    <p class="text-[0.85rem] text-gray-500">Sweet Varieties</p>
+                </div>
+                <div>
+                    <h4 class="font-serif text-3xl font-bold text-sweet-dark">10K+</h4>
+                    <p class="text-[0.85rem] text-gray-500">Happy Customers</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full md:w-[45%] max-w-xl z-10 mt-12 md:mt-0 md:ml-auto">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&h=500&fit=crop" alt="Indian Sweets" class="w-full rounded-[30px] shadow-2xl animate-hero-float">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-24 px-[5%] bg-white" id="about">
+        <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+            <h2 class="font-serif text-4xl font-bold mb-4 text-sweet-bgDark">Our Sweet Story</h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-sweet-primary to-sweet-secondary mx-auto my-4 rounded"></div>
+            <p class="text-gray-500 text-lg">Four decades of serving happiness, one sweet at a time</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
+            <div class="relative fade-in">
+                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&h=400&fit=crop" alt="Sweet Making" class="w-full rounded-2xl shadow-md">
+                <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=300&h=200&fit=crop" alt="Traditional Sweets" class="hidden sm:block absolute -bottom-8 -right-8 w-60 rounded-xl border-4 border-white shadow-xl">
+            </div>
+            <div class="fade-in">
+                <h3 class="font-serif text-3xl font-bold mb-5 text-sweet-bgDark">Preserving the Art of Traditional Sweet Making</h3>
+                <p class="text-gray-600 leading-relaxed mb-4">Founded in 1985, Shree Ram Mindhan Bhandar has been a beacon of authentic Indian confectionery. Our recipes have been passed down through generations, ensuring that every sweet carries the essence of tradition.</p>
+                <p class="text-gray-600 leading-relaxed mb-6">We use only the finest ingredients - pure desi ghee, premium dry fruits, and fresh milk - to create sweets that not only taste divine but also bring back memories of home and festivals.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                    <div class="flex items-center gap-3 p-3 bg-sweet-cream rounded-xl group hover:bg-sweet-primary transition-all duration-300 hover:translate-x-1.5 cursor-default">
+                        <i class="fas fa-leaf text-sweet-dark text-lg group-hover:text-white"></i>
+                        <span class="font-medium text-sm group-hover:text-white">100% Pure Ghee</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-sweet-cream rounded-xl group hover:bg-sweet-primary transition-all duration-300 hover:translate-x-1.5 cursor-default">
+                        <i class="fas fa-hand-holding-heart text-sweet-dark text-lg group-hover:text-white"></i>
+                        <span class="font-medium text-sm group-hover:text-white">Handcrafted Daily</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-sweet-cream rounded-xl group hover:bg-sweet-primary transition-all duration-300 hover:translate-x-1.5 cursor-default">
+                        <i class="fas fa-certificate text-sweet-dark text-lg group-hover:text-white"></i>
+                        <span class="font-medium text-sm group-hover:text-white">FSSAI Certified</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-sweet-cream rounded-xl group hover:bg-sweet-primary transition-all duration-300 hover:translate-x-1.5 cursor-default">
+                        <i class="fas fa-truck text-sweet-dark text-lg group-hover:text-white"></i>
+                        <span class="font-medium text-sm group-hover:text-white">Same Day Delivery</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-sweet-cream rounded-xl group hover:bg-sweet-primary transition-all duration-300 hover:translate-x-1.5 cursor-default">
+                        <i class="fas fa-gift text-sweet-dark text-lg group-hover:text-white"></i>
+                        <span class="font-medium text-sm group-hover:text-white">Custom Gift Boxes</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-sweet-cream rounded-xl group hover:bg-sweet-primary transition-all duration-300 hover:translate-x-1.5 cursor-default">
+                        <i class="fas fa-clock text-sweet-dark text-lg group-hover:text-white"></i>
+                        <span class="font-medium text-sm group-hover:text-white">Fresh Daily</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-24 px-[5%] bg-sweet-cream" id="products">
+        <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+            <h2 class="font-serif text-4xl font-bold mb-4 text-sweet-bgDark">Our Signature Sweets</h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-sweet-primary to-sweet-secondary mx-auto my-4 rounded"></div>
+            <p class="text-gray-500 text-lg">Handcrafted with love, served with pride</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-12 fade-in">
+            <button class="tab-btn px-7 py-2.5 border-2 border-sweet-primary rounded-full font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-sweet-primary text-white" data-category="all">All Sweets</button>
+            <button class="tab-btn px-7 py-2.5 border-2 border-sweet-primary text-sweet-bgDark rounded-full font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-transparent hover:bg-sweet-primary hover:text-white" data-category="laddu">Laddoos</button>
+            <button class="tab-btn px-7 py-2.5 border-2 border-sweet-primary text-sweet-bgDark rounded-full font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-transparent hover:bg-sweet-primary hover:text-white" data-category="barfi">Barfi</button>
+            <button class="tab-btn px-7 py-2.5 border-2 border-sweet-primary text-sweet-bgDark rounded-full font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-transparent hover:bg-sweet-primary hover:text-white" data-category="namkeen">Namkeen</button>
+            <button class="tab-btn px-7 py-2.5 border-2 border-sweet-primary text-sweet-bgDark rounded-full font-semibold transition-all duration-300 hover:-translate-y-0.5 bg-transparent hover:bg-sweet-primary hover:text-white" data-category="special">Special</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 max-w-6xl mx-auto" id="productsGrid">
+            <!-- Dynamic Injection through JavaScript -->
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 px-[5%] bg-white" id="testimonials">
+        <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+            <h2 class="font-serif text-4xl font-bold mb-4 text-sweet-bgDark">What Our Customers Say</h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-sweet-primary to-sweet-secondary mx-auto my-4 rounded"></div>
+            <p class="text-gray-500 text-lg">Real stories from real sweet lovers</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div class="bg-sweet-cream p-8 rounded-2xl relative transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md fade-in before:content-['\0022'] before:absolute before:top-5 before:left-6 before:font-serif before:text-6xl before:text-sweet-primary before:opacity-30 before:line-height-[1]">
+                <div class="text-sweet-gold mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="text-gray-600 leading-relaxed italic mb-6">The Motichoor Laddoos here are absolutely divine! Reminds me of my grandmother's cooking. Best sweet shop in the city, hands down.</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sweet-primary to-sweet-secondary flex items-center justify-center text-white font-bold text-lg">RK</div>
+                    <div><h5 class="text-sm font-semibold text-sweet-bgDark">Rajesh Kumar</h5><span class="text-xs text-gray-400">Regular Customer</span></div>
+                </div>
+            </div>
+
+            <div class="bg-sweet-cream p-8 rounded-2xl relative transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md fade-in before:content-['\0022'] before:absolute before:top-5 before:left-6 before:font-serif before:text-6xl before:text-sweet-primary before:opacity-30 before:line-height-[1]">
+                <div class="text-sweet-gold mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p class="text-gray-600 leading-relaxed italic mb-6">Ordered a gift box for Diwali and everyone loved it! The packaging was beautiful and the sweets were incredibly fresh. Will definitely order again.</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sweet-primary to-sweet-secondary flex items-center justify-center text-white font-bold text-lg">SP</div>
+                    <div><h5 class="text-sm font-semibold text-sweet-bgDark">Sunita Patel</h5><span class="text-xs text-gray-400">First-time Buyer</span></div>
+                </div>
+            </div>
+
+            <div class="bg-sweet-cream p-8 rounded-2xl relative transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md fade-in before:content-['\0022'] before:absolute before:top-5 before:left-6 before:font-serif before:text-6xl before:text-sweet-primary before:opacity-30 before:line-height-[1]">
+                <div class="text-sweet-gold mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="text-gray-600 leading-relaxed italic mb-6">Been coming here for 15 years. The quality has never changed - always fresh, always delicious. Their Kaju Katli is my weakness!</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sweet-primary to-sweet-secondary flex items-center justify-center text-white font-bold text-lg">AS</div>
+                    <div><h5 class="text-sm font-semibold text-sweet-bgDark">Amit Sharma</h5><span class="text-xs text-gray-400">Loyal Customer</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-24 px-[5%] bg-gradient-to-br from-sweet-bgDark to-[#3d2317] text-white" id="contact">
+        <div class="text-center max-w-2xl mx-auto mb-16 fade-in">
+            <h2 class="font-serif text-4xl font-bold mb-4 text-white">Visit Us or Order Online</h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-sweet-primary to-sweet-secondary mx-auto my-4 rounded"></div>
+            <p class="text-white/70 text-lg">We'd love to hear from you</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-5xl mx-auto">
+            <div class="fade-in">
+                <h3 class="font-serif text-2xl font-bold mb-6">Get in Touch</h3>
+                <div class="flex items-start gap-5 mb-6">
+                    <div class="w-12 h-12 bg-sweet-primary/20 rounded-xl flex items-center justify-center text-sweet-primary text-lg flex-shrink-0"><i class="fas fa-map-marker-alt"></i></div>
+                    <div><h4 class="text-lg font-semibold mb-1">Visit Our Shop</h4><p class="text-white/70 text-sm leading-relaxed">123 Main Market, Near Hanuman Temple<br>Old City, Jaipur - 302001<br>Rajasthan, India</p></div>
+                </div>
+                <div class="flex items-start gap-5 mb-6">
+                    <div class="w-12 h-12 bg-sweet-primary/20 rounded-xl flex items-center justify-center text-sweet-primary text-lg flex-shrink-0"><i class="fas fa-phone-alt"></i></div>
+                    <div><h4 class="text-lg font-semibold mb-1">Call Us</h4><p class="text-white/70 text-sm leading-relaxed">+91 9198874604<br>+91 0141 1234567</p></div>
+                </div>
+                <div class="flex items-start gap-5 mb-6">
+                    <div class="w-12 h-12 bg-sweet-primary/20 rounded-xl flex items-center justify-center text-sweet-primary text-lg flex-shrink-0"><i class="fas fa-clock"></i></div>
+                    <div><h4 class="text-lg font-semibold mb-1">Opening Hours</h4><p class="text-white/70 text-sm leading-relaxed">Mon - Sat: 8:00 AM - 9:00 PM<br>Sunday: 9:00 AM - 8:00 PM</p></div>
+                </div>
+                <div class="flex items-start gap-5 mb-6">
+                    <div class="w-12 h-12 bg-sweet-primary/20 rounded-xl flex items-center justify-center text-sweet-primary text-lg flex-shrink-0"><i class="fas fa-envelope"></i></div>
+                    <div><h4 class="text-lg font-semibold mb-1">Email Us</h4><p class="text-white/70 text-sm leading-relaxed">shreerammindhan@gmail.com<br>orders@shreeramsweets.com</p></div>
+                </div>
+            </div>
+
+            <div class="bg-white/5 p-8 rounded-2xl backdrop-blur-md border border-white/10 fade-in">
+                <form id="contactForm" class="space-y-5">
+                    <div>
+                        <label class="block mb-2 text-sm text-white/80 font-medium">Your Name</label>
+                        <input type="text" placeholder="Enter your name" required class="w-full px-4 py-3 border border-white/20 bg-white/5 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-sweet-primary focus:bg-white/10 text-sm transition-all">
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm text-white/80 font-medium">Phone Number</label>
+                        <input type="tel" placeholder="Enter your phone number" required class="w-full px-4 py-3 border border-white/20 bg-white/5 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-sweet-primary focus:bg-white/10 text-sm transition-all">
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm text-white/80 font-medium">Email Address</label>
+                        <input type="email" placeholder="Enter your email" class="w-full px-4 py-3 border border-white/20 bg-white/5 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-sweet-primary focus:bg-white/10 text-sm transition-all">
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm text-white/80 font-medium">Your Message / Order</label>
+                        <textarea placeholder="Tell us what you need..." class="w-full px-4 py-3 border border-white/20 bg-white/5 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-sweet-primary focus:bg-white/10 text-sm min-h-[120px] resize-y transition-all"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-sweet-primary to-sweet-dark text-white font-semibold rounded-xl text-sm transition-all hover:-translate-y-0.5 hover:shadow-lg shadow-sweet-primary/30">
+                        <i class="fas fa-paper-plane mr-2"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a0f0a] text-white/70 py-16 px-[5%] text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 max-w-6xl mx-auto mb-12">
+            <div>
+                <h3 class="text-white text-xl font-serif font-bold mb-4"><i class="fas fa-om text-sweet-primary"></i> Shree Ram Mindhan</h3>
+                <p class="leading-relaxed mb-6">Serving authentic Indian sweets since 1985. Every sweet tells a story of tradition, quality, and love. Visit us to experience the true taste of India.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-sweet-primary hover:-translate-y-0.5 transition-all"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-sweet-primary hover:-translate-y-0.5 transition-all"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-sweet-primary hover:-translate-y-0.5 transition-all"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-sweet-primary hover:-translate-y-0.5 transition-all"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-semibold text-base mb-5">Quick Links</h4>
+                <ul class="space-y-3 list-none">
+                    <li><a href="#home" class="hover:text-sweet-primary transition-colors">Home</a></li>
+                    <li><a href="#about" class="hover:text-sweet-primary transition-colors">About Us</a></li>
+                    <li><a href="#products" class="hover:text-sweet-primary transition-colors">Our Sweets</a></li>
+                    <li><a href="#contact" class="hover:text-sweet-primary transition-colors">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-semibold text-base mb-5">Popular Sweets</h4>
+                <ul class="space-y-3 list-none">
+                    <li><a href="#" class="hover:text-sweet-primary transition-colors">Motichoor Laddoo</a></li>
+                    <li><a href="#" class="hover:text-sweet-primary transition-colors">Kaju Katli</a></li>
+                    <li><a href="#" class="hover:text-sweet-primary transition-colors">Gulab Jamun</a></li>
+                    <li><a href="#" class="hover:text-sweet-primary transition-colors">Rasgulla</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-semibold text-base mb-5">Services</h4>
+                <ul class="space-y-3 list-none">
+                    <li><a href="#" class="hover:text-sweet-primary transition-colors">Bulk Orders</a></li>
+                    <li><a href="#" class="hover:text-sweet-primary transition-colors">Wedding Sweets</a></li>
+                    <li><a href="#" class="hover:text-sweet-primary transition-colors">Gift Boxes</a></li>
+                    <li><a href="#" class="hover:text-sweet-primary transition-colors">Catering</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-white/10 pt-6 text-center text-xs text-white/50">
+            <p>© 2026 Shree Ram Mindhan Bhandar. All rights reserved. | Made with <i class="fas fa-heart text-sweet-accent"></i> in India</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" class="fixed bottom-8 right-8 w-12 h-12 bg-sweet-primary text-white border-none rounded-full flex items-center justify-center text-lg opacity-0 invisible transition-all duration-300 shadow-lg shadow-sweet-primary/40 hover:bg-sweet-dark hover:-translate-y-0.5 z-[997]">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Dynamic JavaScript Engine -->
+    <script>
+        const products = [
+            { id: 1, name: "Motichoor Laddoo", category: "laddu", price: 480, oldPrice: 550, desc: "Tiny boondi pearls in pure ghee", icon: "🟡", badge: "Bestseller" },
+            { id: 2, name: "Besan Laddoo", category: "laddu", price: 420, oldPrice: 480, desc: "Roasted gram flour with dry fruits", icon: "🟤", badge: null },
+            { id: 3, name: "Kaju Katli", category: "barfi", price: 720, oldPrice: 800, desc: "Premium cashew diamond cuts", icon: "◻️", badge: "Premium" },
+            { id: 4, name: "Badam Barfi", category: "barfi", price: 680, oldPrice: 750, desc: "Rich almond fudge with silver leaf", icon: "🟫", badge: null },
+            { id: 5, name: "Gulab Jamun", category: "special", price: 380, oldPrice: 420, desc: "Soft fried dumplings in rose syrup", icon: "🟤", badge: "Popular" },
+            { id: 6, name: "Rasgulla", category: "special", price: 350, oldPrice: 400, desc: "Spongy cottage cheese in sugar syrup", icon: "⚪", badge: null },
+            { id: 7, name: "Mathri", category: "namkeen", price: 280, oldPrice: 320, desc: "Crispy flaky savory crackers", icon: "🟨", badge: null },
+            { id: 8, name: "Namkeen Mixture", category: "namkeen", price: 320, oldPrice: 360, desc: "Assorted crunchy savory snacks", icon: "🥜", badge: "Spicy" },
+            { id: 9, name: "Peda", category: "special", price: 450, oldPrice: 500, desc: "Milk solids with cardamom flavor", icon: "🟠", badge: null },
+            { id: 10, name: "Jalebi", category: "special", price: 300, oldPrice: 340, desc: "Crispy spirals in saffron syrup", icon: "🌀", badge: "Hot" },
+            { id: 11, name: "Coconut Barfi", category: "barfi", price: 380, oldPrice: 420, desc: "Fresh coconut with condensed milk", icon: "🥥", badge: null },
+            { id: 12, name: "Boondi Laddoo", category: "laddu", price: 400, oldPrice: 450, desc: "Large boondi with melon seeds", icon: "🟡", badge: null }
+        ];
+
+        // Render Products Grid
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('productsGrid');
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="bg-white rounded-2xl overflow-hidden shadow hover:shadow-xl transition-all duration-400 hover:-translate-y-2 relative fade-in">
+                    ${product.badge ? `<div class="absolute top-4 left-4 bg-sweet-accent text-white py-1 px-3 rounded-full text-xs font-semibold z-10">${product.badge}</div>` : ''}
+                    <div class="h-56 bg-gradient-to-br from-[#fff5e6] to-[#ffe4c4] flex items-center justify-center text-6xl relative overflow-hidden before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.4)_0%,transparent_60%)]">
+                        ${product.icon}
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-serif font-bold text-sweet-bgDark mb-1">${product.name}</h4>
+                        <p class="text-xs text-gray-400 mb-4">${product.desc}</p>
+                        <div class="flex justify-between items-center">
+                            <div class="text-xl font-bold text-sweet-dark">
+                                ₹${product.price}/kg
+                                <span class="text-xs text-gray-300 line-through font-normal ml-1">₹${product.oldPrice}</span>
+                            </div>
+                            <button class="w-10 h-10 rounded-full bg-sweet-primary text-white flex items-center justify-center border-none cursor-pointer transition-all duration-300 hover:bg-sweet-secondary hover:scale-110 shadow-md" onclick="addToCart(event, '${product.name}')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            observeElements();
+        }
+
+        // Filter tabs engine
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('bg-sweet-primary', 'text-white');
+                    b.classList.add('bg-transparent', 'text-sweet-bgDark');
+                });
+                this.classList.remove('bg-transparent', 'text-sweet-bgDark');
+                this.classList.add('bg-sweet-primary', 'text-white');
+                renderProducts(this.dataset.category);
+            });
+        });
+
+        // Cart Actions
+        function addToCart(event, productName) {
+            const btn = event.currentTarget;
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.style.backgroundColor = '#28a745';
+
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-plus"></i>';
+                btn.style.backgroundColor = '';
+            }, 1500);
+
+            showNotification(`${productName} added to cart!`);
+        }
+
+        // Floating Toast Notification system
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = "fixed top-24 right-5 bg-sweet-primary text-white px-6 py-3.5 rounded-xl shadow-xl z-[9999] font-medium transition-all duration-300 transform translate-x-20 opacity-0";
+            notif.textContent = message;
+            document.body.appendChild(notif);
+
+            // Reflow injection anchor microtask
+            setTimeout(() => {
+                notif.classList.remove('translate-x-20', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                notif.classList.add('translate-x-20', 'opacity-0');
+                setTimeout(() => notif.remove(), 300);
+            }, 2500);
+        }
+
+        // Global Scroll Watchers (Sticky Navbar and ScrollTop Engine)
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const scrollTop = document.getElementById('scrollTop');
+
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-lg', 'py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-lg', 'py-2');
+                navbar.classList.add('py-4');
+            }
+
+            if (window.scrollY > 500) {
+                scrollTop.classList.remove('opacity-0', 'invisible');
+                scrollTop.classList.add('opacity-100', 'visible');
+            } else {
+                scrollTop.classList.add('opacity-0', 'invisible');
+                scrollTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        document.getElementById('scrollTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Responsive Sidebar Drawer Mechanics
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuDrawer = mobileMenu.querySelector('div');
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            setTimeout(() => {
+                mobileMenu.classList.add('opacity-100');
+                menuDrawer.classList.remove('translate-x-full');
+            }, 10);
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('opacity-100');
+            menuDrawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                mobileMenu.classList.add('hidden');
+            }, 300);
+        }
+
+        document.getElementById('closeMenuBtn').addEventListener('click', closeMobileMenu);
+        document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', closeMobileMenu));
+
+        // Interaction Observer Framework for Scroll Animations
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showNotification('Thank you! We will contact you soon.');
+            e.target.reset();
+        });
+
+        // Run Engine
+        renderProducts();
+    </script>
+</body>
+</html>

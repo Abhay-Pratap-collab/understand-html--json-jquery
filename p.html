@@ -1,0 +1,41 @@
+function info(data) {
+
+    var K = Object.keys(data)
+    var V = Object.values(data)
+    var htm = `<table border='1' cellspacing='0' cellpadding='8' width='95%' style="border-collapse:collapse; font-family:Arial;">`
+    
+    htm += `<caption><h1>Flights Information</h1></caption>`
+    
+    htm += `<tr bgcolor="lightyellow" align='center'>
+        <th>SN</th>
+        <th>Logo</th>
+        <th>Flight Id</th>
+        <th>Flight Name</th> 
+        <th>No. of Seats</th>
+        <th>From</th>
+        <th>Arrival Time</th>
+        <th>To</th>
+        <th>Departure Time</th>
+        <th>Fare</th>
+        <th>Days</th>
+    </tr>`
+
+    V.map(function (item, i) {
+        htm += `<tr bgcolor="${i % 2 == 0 ? '#f2f2f2' : '#ffffff'}">
+            <td>${i + 1}</td>
+            <td><img src='${item.logo}' style="width:60px; height:40px; object-fit:contain;" /></td>
+            <td>${K[i]}</td>
+            <td>${item.flightname}</td>
+            <td align='center'>${item.no}</td>
+            <td>${item.stp}</td>
+            <td>${item.arrival}</td>
+            <td>${item.ep}</td>
+            <td>${item.departure}</td>
+            <td>&#8377; ${item.fare}</td>
+            <td>${item.days}</td>
+        </tr>`
+    })
+
+    htm += `</table>`
+    result.innerHTML = htm
+}

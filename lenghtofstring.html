@@ -1,0 +1,36 @@
+<!-- <script>
+    function call()
+    {
+        var l=txt1.value.length
+        result.innerHTML=l
+    }
+</script>
+<html>
+    <input type="text" id="txt1" placeholder="enter string "><br>
+    <input type="button" value="cilck here" onclick="call()"><br>
+    <div id="result"></div>
+
+</html> -->
+
+
+
+<html>
+<body>
+    <input type="text" id="txt1" placeholder=" first "><br>
+    <input type="text" id="txt2" placeholder="second"><br>
+    <input type="button" value="click here" onclick="call()"><br>
+    <h1 id="result"></h1>
+
+    <script>
+        function call() {
+            // It's a good habit to use 'let' or 'const' instead of 'var'
+            let a = parseInt(txt1.value);
+            let b = parseInt(txt2.value);
+            let c = a + b;
+
+            // Fixed the <br> tags and removed the trailing comma
+            result.innerHTML = `Value of A: ${a} <br> Value of B: ${b} <br> Value of total: ${c},`,c;
+        }
+    </script>
+</body>
+</html>

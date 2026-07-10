@@ -1,0 +1,46 @@
+<script>
+    function fillposter()
+    {
+        var i=movies.selectedIndex
+        
+        switch(i)
+    {
+        case 1:
+            var poster=['deadpool and wolverine.png','dhoom 2.png','the dark night.png']
+         fillDD(poster)
+         break;
+
+         case 2:
+            var poster=['3 idiots.png','kbhi khsuhi kbhi ghum.png','hum aapke h kon?.png']  
+         fillDD(poster)
+         break;
+
+
+      }
+    }
+
+function removeItems()
+{
+    for(i=poster.options.length;i>=1;i--)
+{
+    poster.remove(i)
+}
+
+}
+
+
+</script>
+<html>
+
+    <center>
+        <h1><b><u>MOVIES POSTER</u></b></h1>
+        <select id="movies" onchange="fillposter()">
+            <option>-select category-</option>
+        <option>action</option>
+        <option>drama</option>
+    </select><br><br>
+ <div id="posterArea"></div>
+          
+   </center>
+
+</html>

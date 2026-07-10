@@ -1,0 +1,43 @@
+<script>
+ function show()
+ {
+    var i=pizzas.selectedIndex
+    var pn=pizzas.options[i].text
+    var pp=pizzas.options[i].value
+   pizzasname.innerHTML=pn
+   pizzasprice.innerHTML= ` &#8377: ${pp}/-only`
+   pizzaspic.width=300
+   pizzaspic.src=`${pn}.png`
+      var tax=pp*12/100
+      var np=parseInt(pp)+parseInt(tax)
+      pizzastax.innerHTML= ` &#8377: ${tax}`
+      pizzasnp.innerHTML= ` &#8377: ${np}`
+ }
+    
+</script>
+
+<html>
+
+    
+ <h1><b><u>List of Dominos pizzas</u></b></h1>
+
+
+   <select id="pizzas" onchange="show()">
+        <option> select pizzas </option>
+        <option value="200">margretta pizza</option>
+        <option value="250">capsicum pizza</option>
+        <option value="600">periperi pizza</option>
+        <option value="500">onion pizza</option>
+    </select><br><br><br>
+
+    <b>selected pizza:</b>
+
+    </b><span id="pizzasname"></span><br><br>
+    <b>pizza price: </b><span id="pizzasprice"></span><br><br>
+    <b>tax: </b><span id="pizzastax"></span><br><br>
+    <b>Net ammount: </b><span id="pizzasnp"></span><br><br>
+
+    <img id="pizzaspic"/>
+
+    
+</html>

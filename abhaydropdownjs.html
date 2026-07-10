@@ -1,0 +1,65 @@
+<script>
+    function show()
+    {
+        var i=cars.selectedIndex
+        var cn=cars.options[i].text
+        var cp=cars.options[i].value
+        carname.innerHTML=cn
+        carprice.innerHTML=`&#8377; ${cp}/-only`// before the hex code usage & 
+        carpic.width=550
+        var tax=cp*28/100
+        var ins=cp*5/100
+        var rto=cp*3/100
+        var na=parseInt(tax)+parseInt(ins)+parseInt(rto)+parseInt(cp)
+        cartax.innerHTML= `&#8377; ${tax}`
+        carrto.innerHTML=`&#8377; ${rto}`
+        carins.innerHTML=`&#8377; ${ins}`
+        carnp.innerHTML=`&#8377; ${na}`
+        carpic.src=`${cn}.png`
+
+       
+    }
+    
+</script>
+<html>
+    <body>
+        <img src="caragencylogo.png" width="30%" height="30%">
+        <center>
+        <h1>Dumy Car Agency</h1>
+        <h2>Plot No. 47, Sector 12,</h2>
+        <h3>Auto Market Zone, Ring Road,
+Gwalior, Madhya Pradesh – 474001</h3>
+Phone: +91-9999999999
+>Email: contact@dumycaragency.in
+Website: www.dumycaragency.in</h4>
+
+</h6>
+        </center>
+        <hr>
+        
+    
+    <center>
+        <h1><b><u><font face="ATC Elm" color="#3E5F44">List of Cars</font></u></b></h1>
+    </center>
+    <select id="cars" onchange="show()">
+        <option >--select Cars--</option>
+        <option value="70000">Maruti Alto</option>
+        <option value="800000">Baleno</option>
+        <option value="900000">Mahindra Scorpio</option>
+        <option value="1000000">Mahindra Thar</option>
+    
+    </select>
+    <br><br><br>
+    <b>Selected Car  :  </b><span id="carname"></span><br><br>
+    
+    <b>car price</b> <span id="carprice"></span><br><br>
+    <b>GST  </b> <span id="cartax"></span><br><br>
+    <b>RTO </b> <span id="carrto"> </span><br><br>
+    <b>Insurance </b> <span id="carins"></span><br><br>
+    
+    <b>Net Price </b> <span id="carnp"></span><br><br>
+    <center>
+    <img id="carpic">
+    </center>
+</body>
+</html>

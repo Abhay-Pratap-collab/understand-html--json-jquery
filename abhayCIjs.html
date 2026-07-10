@@ -1,0 +1,24 @@
+<script>
+ function compound()
+ {
+    var p=parseFloat(principal.value)
+    var r=parseFloat(rate.value)/100
+    var t=parseFloat(time.value)
+    var n=parseFloat(no.value)
+    var amt=p*Math.pow(1+r/n),t
+    result.innerHTML=amt
+ }   
+</script>
+<html>
+    <span>principal</span>
+    <input type="text" id="principal" ><br>
+    <span>time</span>
+    <input type="text" id="time"><br>
+    <span>rate</span>
+    <input type="text" id="rate"><br>
+     <span>n</span>
+    <input type="text" id="no"><br>
+   
+    <input type="button" value="click here" onclick="compound()">
+    <div id="result">see here</div>
+</html>

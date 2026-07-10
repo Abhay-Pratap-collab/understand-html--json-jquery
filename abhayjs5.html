@@ -1,0 +1,26 @@
+<script>
+function add()
+
+{
+    var x=parseInt(txt1.value)
+    var y=parseInt(txt2.value)
+    var z=x+y
+    if(z>=1000)
+{
+
+
+    result.innerHTML=`<font color="red"> Additon is ${z}</font>`
+}
+else{
+        result.innerHTML=`<font color="green"> Additon is ${z}</font>`
+
+}
+}
+</script>
+<html>
+    <input type="text"  id="txt1" placeholder="first name "><br><br>
+    <input type="text" id="txt2" placeholder="second name "><br><br>
+    <input type="button" value="additon" onclick="add()">
+    <div id="result"><font color="brown">see here</font></div>
+
+</html>

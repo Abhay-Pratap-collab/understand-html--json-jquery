@@ -1,0 +1,87 @@
+<script>
+  
+  var i=0
+  var total=0
+  var timeleft = 10;  // seconds per question
+  var timer;
+//   }
+  var q = [
+    ['First PM?', 'JNL', 'ATL', 'IG', 'none'],
+  ['Current PM', 'modi', 'yogi', 'Rahul', 'kejriwal'],
+  ['T20 Captain ?', 'surya', 'kohli', 'dhoni', 'rahul'],
+  ['Current CM of UP', 'kalyan singh', 'chandrasheka singh', 'GB pant', 'yogi'],
+  ['National Animal of India?', 'Lion', 'Tiger', 'Elephant', 'Leopard'],
+  ['Capital of India?', 'Mumbai', 'Delhi', 'Kolkata', 'Chennai'],
+  ['Largest planet?', 'Earth', 'Jupiter', 'Mars', 'Venus'],
+  ['Independence year of India?', '1942', '1945', '1947', '1950'],
+  ['Currency of Japan?', 'Yen', 'Won', 'Dollar', 'Peso'],
+  ['Who invented light bulb?', 'Newton', 'Einstein', 'Edison', 'Faraday']
+];
+
+var a = [
+  'JNL',       // First PM
+  'modi',      // Current PM
+  'surya',     // T20 Captain (you can change to surya if you want)
+  'yogi',      // Current CM of UP
+  'Tiger',     // National Animal
+  'Delhi',     // Capital of India
+  'Jupiter',   // Largest planet
+  '1947',      // Independence year
+  'Yen',       // Currency of Japan
+  'Edison'     // Light bulb
+];
+
+  function show(ans)
+  {
+  //  t= setInterval(time,100)
+if(a[i]==q[i][ans])
+{
+    
+total++
+t.innerHTML=`<center><b>Total</b> : ${total}</center>`
+i++ 
+call()
+}
+else  
+{
+    r.innerHTML='wrong option <br> game over '
+}
+  }
+  function call()
+  {
+    //  clearInterval(timer); 
+  
+  result.innerHTML=`<br><br><center>${i+1} 
+    
+    <b>${q[i][0]}</b><br><br> <input type="text" value='${q[i][1]}
+    ' onclick='show(1)'><input type="text" value='${q[i][2]}
+    ' onclick='show(2)'/><br><input type="text" value='${q[i][3]}
+    ' onclick='show(3)'/><input type="text" value='${q[i][4]}
+    'onclick='show(4)'/><br><center>`
+  timer.innerHTML= "⏳ Time Left: " + timeLeft + "s";
+
+                                                                  // <br><br><center>${i+1} 
+  // this is for print Question number 
+
+                                                                  // <b>${q[i][0]}</b><br><br>
+// this is for show the question 
+                                                                    // <input type="text" value='${q[i][1]}
+// this is for show the option first and this method show all the options 
+                                                                    
+
+
+}
+
+ </script>
+ <html>
+  <body onload="call()">
+    
+ 
+  <div id="result"></div>
+
+  <h1 id="t"></h1 >
+  <h1 id="r"></h1>
+  <h2 id="timer"></h2>
+
+   </body>
+ </html>

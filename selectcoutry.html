@@ -1,0 +1,34 @@
+<script>
+    var i = 1
+    function play() {
+        pic.width = 100
+        pic.height = 300
+        pic.src = `matchstic${i}.png`
+
+        i++
+        if (i == 10) {
+            i = 1
+        }
+
+
+    }
+
+    function start() {
+        
+        // var audio = document.getElementById("aa");+
+        // audio.play()
+        
+        t = setInterval(play, 300)
+    }
+    function stop() {
+        clearInterval(t)
+    }
+</script>
+<html>
+<input type="button" value="start" onclick="start()">
+<audio src=""></audio>
+<input type="button" value="stop" onclick="stop()">
+<img id="pic">
+<!-- <audio id="aa" src="matchsticsound.mp3"></audio> -->
+
+</html>

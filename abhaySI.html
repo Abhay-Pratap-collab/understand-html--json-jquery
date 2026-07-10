@@ -1,0 +1,23 @@
+<script>
+function simple()
+{
+    var si=principal.value*rate.value*time.value/100
+    interest.innerHTML=si
+
+
+} 
+
+</script>
+<html>
+    <center>
+            <h1>SIMPLE INTEREST </h1>
+            </center>
+            <hr>
+
+    Principal <input type="text" id="principal"  placeholder="Enter principal"><br><br>
+    Rate <input type="text" id="rate" placeholder="enter rate"><br><br>
+    Time <input type="text" id="time" placeholder="enter time"><br><br>
+    <input type="button" value="simple interest" onclick="simple()"><br><br>
+    <div id="interest"> <font color="red">see here</font> </div>
+
+</html>

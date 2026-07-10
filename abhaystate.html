@@ -1,0 +1,55 @@
+<script>
+    function fillCity()
+    {
+        var i=state.selectedIndex
+        switch(i)
+        {
+            case 1:
+                var mpcity=['Gwalior','Indore','Jabalpur']
+              fillDD(mpcity)
+              break;
+               case 2:
+                var upcity=['Agra','Jhansi','Kanpur'] 
+              fillDD(upcity)
+              break;
+               case 3:
+                var gcity=['Surat','Jamnagar','Ghandinagar']
+              fillDD(gcity)
+              break;
+
+        }
+    }
+    function fillDD(city_array)
+    {
+        removeItems()
+         for(i=0;i<city_array.length;i++)
+        {
+            var opt=document.createElement('option')
+            opt.text=city_array[i]//if you want to set value than proceede opt.value=mpcity[i]
+            city.add(opt)
+        }
+    }
+    function removeItems()
+    {
+        for(i=city.options.length;i>=1;i--)
+    {
+        city.remove(i)
+
+    }
+    }
+
+</script>
+<html>
+    <b>State:</b><br><br>
+    <select  id="state" onchange="fillCity()">
+        <option>-select state</option>
+        <option>Madhya Pradesh</option>
+        <option>Utter Pradesh</option>
+        <option>Gujrat</option>
+    </select><br><br>
+    <b>City</b><br><br>
+    <select id="city">
+        <option>-Select City-</option>
+    </select>
+
+</html>
